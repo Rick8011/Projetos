@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="[Descrição institucional da empresa para SEO — até 160 caracteres]" />
+  <title>[Nome da Empresa] — Site Institucional Base</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 font-bold text-lg text-slate-900 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+          <i data-lucide="building-2" class="w-5 h-5"></i>
+        </span>
+        <span>[Nome da Empresa]</span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#inicio" class="hover:text-blue-600 transition">Início</a>
+        <a href="#sobre" class="hover:text-blue-600 transition">Sobre</a>
+        <a href="#servicos" class="hover:text-blue-600 transition">Serviços</a>
+        <a href="#cases" class="hover:text-blue-600 transition">Cases</a>
+        <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
+        <a href="#contato" class="hover:text-blue-600 transition">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#contato" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+          <span>Fale Conosco</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <a href="#inicio" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Início</a>
+      <a href="#sobre" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Sobre</a>
+      <a href="#servicos" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Serviços</a>
+      <a href="#cases" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Cases</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">FAQ</a>
+      <a href="#contato" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 hover:bg-blue-50">Fale Conosco</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="inicio" class="relative overflow-hidden bg-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>[Segmento ou Diferencial da Empresa]</span>
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            [Título Principal: Proposta de Valor Clara e Direta]
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            [Subtítulo institucional explicando em 1 ou 2 frases o que a empresa faz, para quem atua e qual problema resolve.]
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#contato" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition">
+              <span>Solicitar Orçamento</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#servicos" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold text-sm transition">
+              <span>Conhecer Serviços</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bloco Visual / Métricas Institucionais -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Indicadores Institucionais</p>
+                <p class="text-sm font-semibold text-white mt-0.5">[Resumo de Credibilidade]</p>
+              </div>
+              <span class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+                <div class="text-2xl font-bold text-white">[+X anos]</div>
+                <div class="text-xs text-slate-400 mt-1">De atuação no mercado</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+                <div class="text-2xl font-bold text-blue-400">[X+]</div>
+                <div class="text-xs text-slate-400 mt-1">Projetos entregues</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+                <div class="text-2xl font-bold text-emerald-400">[X%]</div>
+                <div class="text-xs text-slate-400 mt-1">Índice de satisfação</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-700/70">
+                <div class="text-2xl font-bold text-white">[Região/BR]</div>
+                <div class="text-xs text-slate-400 mt-1">Área de atendimento</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Sobre / Quem Somos -->
+    <section id="sobre" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="max-w-3xl space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Quem Somos</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">[História e Propósito da Organização]</h2>
+          <p class="text-slate-600 leading-relaxed">
+            [Parágrafo institucional apresentando a trajetória da empresa, a metodologia de trabalho, certificações ou diferenciais competitivos que geram confiança para clientes e parceiros.]
+          </p>
+        </div>
+
+        <!-- Missão, Visão e Valores -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Missão</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">[Descreva a razão de existir da empresa e o impacto entregue aos clientes.]</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Visão</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">[Descreva onde a empresa pretende chegar e como quer ser reconhecida.]</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Valores</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">[Liste 3 a 5 princípios inegociáveis, como ética, transparência e qualidade.]</p>
+          </div>
+        </div>
+
+        <!-- Estrutura de Áreas / Equipe (Campos neutros por função) -->
+        <div class="pt-4">
+          <h3 class="text-lg font-bold text-slate-900 mb-4">Estrutura de Atendimento</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">[Diretoria / Gestão]</div>
+                <div class="text-xs text-slate-500">[Responsável Estratégico]</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">[Equipe Técnica]</div>
+                <div class="text-xs text-slate-500">[Execução e Operações]</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <i data-lucide="headphones" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <div class="text-sm font-bold text-slate-900">[Suporte ao Cliente]</div>
+                <div class="text-xs text-slate-500">[Atendimento e Pós-venda]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Serviços / Soluções -->
+    <section id="servicos" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">O Que Fazemos</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Nossos Serviços e Soluções</h2>
+          </div>
+
+          <!-- Filtro de Categorias -->
+          <div id="service-filters" class="flex flex-wrap gap-2">
+            <button data-scat="todos" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white transition">Todos</button>
+            <button data-scat="consultoria" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Consultoria</button>
+            <button data-scat="implementacao" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Implementação</button>
+            <button data-scat="suporte" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Suporte</button>
+          </div>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 4. Portfólio / Cases -->
+    <section id="cases" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-2xl space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Portfólio</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Cases e Projetos em Destaque</h2>
+          <p class="text-sm text-slate-600">Substitua os cartões abaixo pelos resultados reais da sua empresa.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md transition">
+            <div class="h-36 bg-gradient-to-br from-blue-600 to-indigo-700 p-5 flex items-end">
+              <span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-semibold">[Setor 01]</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="font-bold text-slate-900">[Título do Case 01]</h3>
+              <p class="text-sm text-slate-600">[Resumo do desafio enfrentado pelo cliente e o resultado alcançado após o projeto.]</p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md transition">
+            <div class="h-36 bg-gradient-to-br from-slate-700 to-slate-900 p-5 flex items-end">
+              <span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-semibold">[Setor 02]</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="font-bold text-slate-900">[Título do Case 02]</h3>
+              <p class="text-sm text-slate-600">[Resumo do desafio enfrentado pelo cliente e o resultado alcançado após o projeto.]</p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 overflow-hidden bg-white hover:shadow-md transition">
+            <div class="h-36 bg-gradient-to-br from-emerald-600 to-teal-700 p-5 flex items-end">
+              <span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-semibold">[Setor 03]</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="font-bold text-slate-900">[Título do Case 03]</h3>
+              <p class="text-sm text-slate-600">[Resumo do desafio enfrentado pelo cliente e o resultado alcançado após o projeto.]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ (Acordeão) -->
+    <section id="faq" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Dúvidas Frequentes</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Perguntas Comuns</h2>
+        </div>
+
+        <div id="faq-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 6. Contato -->
+    <section id="contato" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Contato</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Fale com nossa equipe</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Preencha o formulário ou utilize um dos canais institucionais abaixo.
+            </p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <i data-lucide="mail" class="w-5 h-5 text-blue-600 shrink-0"></i>
+              <span class="text-slate-700">[contato@suaempresa.com.br]</span>
+            </div>
+            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <i data-lucide="phone" class="w-5 h-5 text-blue-600 shrink-0"></i>
+              <span class="text-slate-700">[(00) 0000-0000]</span>
+            </div>
+            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <i data-lucide="map-pin" class="w-5 h-5 text-blue-600 shrink-0"></i>
+              <span class="text-slate-700">[Endereço Completo — Cidade / UF]</span>
+            </div>
+            <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <i data-lucide="clock" class="w-5 h-5 text-blue-600 shrink-0"></i>
+              <span class="text-slate-700">[Segunda a Sexta, 08h às 18h]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-name" class="block text-xs font-semibold text-slate-700 mb-1">Nome completo *</label>
+                <input id="c-name" type="text" required placeholder="Seu nome"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:border-blue-600 outline-none" />
+              </div>
+              <div>
+                <label for="c-email" class="block text-xs font-semibold text-slate-700 mb-1">E-mail corporativo *</label>
+                <input id="c-email" type="email" required placeholder="voce@empresa.com.br"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:border-blue-600 outline-none" />
+              </div>
+            </div>
+            <div>
+              <label for="c-subject" class="block text-xs font-semibold text-slate-700 mb-1">Assunto *</label>
+              <input id="c-subject" type="text" required placeholder="Ex: Solicitação de proposta"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:border-blue-600 outline-none" />
+            </div>
+            <div>
+              <label for="c-message" class="block text-xs font-semibold text-slate-700 mb-1">Mensagem *</label>
+              <textarea id="c-message" rows="4" required placeholder="Descreva brevemente sua necessidade..."
+                class="w-full p-3.5 rounded-xl bg-white border border-slate-300 text-sm focus:border-blue-600 outline-none"></textarea>
+            </div>
+            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+              <input id="c-consent" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-blue-600" />
+              <span>Concordo com o tratamento dos meus dados apenas para retorno deste contato, conforme a Política de Privacidade.</span>
+            </label>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+              Enviar Mensagem
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div class="space-y-3">
+        <div class="font-bold text-white text-base">[Nome da Empresa]</div>
+        <p class="text-xs text-slate-400 leading-relaxed">[Breve descrição institucional de rodapé e CNPJ: 00.000.000/0001-00]</p>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-3">Navegação</div>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li><a href="#inicio" class="hover:text-white">Início</a></li>
+          <li><a href="#sobre" class="hover:text-white">Sobre</a></li>
+          <li><a href="#servicos" class="hover:text-white">Serviços</a></li>
+          <li><a href="#cases" class="hover:text-white">Cases</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-3">Atendimento</div>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li><a href="#faq" class="hover:text-white">Perguntas Frequentes</a></li>
+          <li><a href="#contato" class="hover:text-white">Formulário de Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-3">Legal</div>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li><button data-legal="privacidade" type="button" class="hover:text-white">Política de Privacidade</button></li>
+          <li><button data-legal="termos" type="button" class="hover:text-white">Termos de Uso</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      © 2026 [Nome da Empresa]. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Modal Legal (Privacidade / Termos) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="legal-title" class="font-bold text-slate-900">Documento Legal</h3>
+        <button id="close-legal-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legal-body" class="text-sm text-slate-600 leading-relaxed space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <script>
+    const servicesData = [
+      { id: 's1', cat: 'consultoria', icon: 'line-chart', title: '[Serviço 01 — Diagnóstico]', desc: 'Levantamento de cenário atual, mapeamento de gargalos e plano de ação estratégico.' },
+      { id: 's2', cat: 'implementacao', icon: 'layers', title: '[Serviço 02 — Implantação]', desc: 'Execução técnica completa com acompanhamento de marcos e entregas definidas.' },
+      { id: 's3', cat: 'suporte', icon: 'life-buoy', title: '[Serviço 03 — Suporte Contínuo]', desc: 'Atendimento dedicado, manutenção preventiva e SLA alinhado ao seu negócio.' },
+      { id: 's4', cat: 'consultoria', icon: 'compass', title: '[Serviço 04 — Planejamento]', desc: 'Estruturação de processos, metas e indicadores para escalar com segurança.' },
+      { id: 's5', cat: 'implementacao', icon: 'settings', title: '[Serviço 05 — Integração]', desc: 'Conexão entre sistemas, automação de fluxos e padronização operacional.' },
+      { id: 's6', cat: 'suporte', icon: 'shield', title: '[Serviço 06 — Auditoria e Qualidade]', desc: 'Revisão periódica de conformidade, desempenho e boas práticas.' }
+    ];
+
+    const faqData = [
+      { q: '[Pergunta 01: Como funciona o processo de contratação ou orçamento?]', a: '[Explique em poucas linhas as etapas: contato inicial, reunião de alinhamento, envio de proposta e início do projeto.]' },
+      { q: '[Pergunta 02: Qual é o prazo médio de entrega?]', a: '[Informe a estimativa padrão ou explique do que depende o cronograma.]' },
+      { q: '[Pergunta 03: Vocês atendem empresas de quais regiões ou portes?]', a: '[Detalhe a abrangência geográfica e o perfil de clientes atendidos.]' }
+    ];
+
+    let activeServiceCat = 'todos';
+    let openFaqIndex = 0;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      const list = activeServiceCat === 'todos' ? servicesData : servicesData.filter(s => s.cat === activeServiceCat);
+      grid.innerHTML = list.map(s => `
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">${s.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${s.desc}</p>
+          </div>
+          <button data-select-service="${s.title}" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:underline w-fit">
+            <span>Solicitar este serviço</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-select-service]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('c-subject').value = `Interesse em: ${btn.dataset.selectService}`;
+          document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('c-name').focus();
+        });
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderFaq() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = faqData.map((item, idx) => {
+        const isOpen = openFaqIndex === idx;
+        return `
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <button data-faq-idx="${idx}" type="button" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-slate-900 hover:bg-slate-50 transition">
+              <span>${item.q}</span>
+              <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-500 shrink-0"></i>
+            </button>
+            ${isOpen ? `<div class="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">${item.a}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-faq-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.faqIdx);
+          openFaqIndex = openFaqIndex === i ? -1 : i;
+          renderFaq();
+        });
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Filtros de serviço
+    document.querySelectorAll('#service-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeServiceCat = btn.dataset.scat;
+        document.querySelectorAll('#service-filters button').forEach(b => {
+          const active = b.dataset.scat === activeServiceCat;
+          b.className = active
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white transition'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
+        });
+        renderServices();
+      });
+    });
+
+    // Menu mobile
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Formulário de contato
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      showToast(`Obrigado, ${name}! Sua mensagem foi registrada.`);
+      e.target.reset();
+    });
+
+    // Modal Legal
+    const legalModal = document.getElementById('legal-modal');
+    document.querySelectorAll('[data-legal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isPriv = btn.dataset.legal === 'privacidade';
+        document.getElementById('legal-title').textContent = isPriv ? 'Política de Privacidade' : 'Termos de Uso';
+        document.getElementById('legal-body').innerHTML = isPriv
+          ? '<p>[Espaço reservado para a Política de Privacidade da empresa em conformidade com a LGPD (Lei nº 13.709/2018), informando quais dados são coletados no formulário de contato e o canal do encarregado (DPO).]</p>'
+          : '<p>[Espaço reservado para os Termos de Uso do site institucional, descrevendo propriedade intelectual, limitações de responsabilidade e regras de utilização.]</p>';
+        legalModal.classList.remove('hidden');
+        legalModal.classList.add('flex');
+      });
+    });
+    document.getElementById('close-legal-btn').addEventListener('click', () => {
+      legalModal.classList.add('hidden');
+      legalModal.classList.remove('flex');
+    });
+
+    renderServices();
+    renderFaq();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

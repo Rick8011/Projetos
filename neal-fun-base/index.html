@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabBase.fun — Modelo Base Estilo Neal.fun</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .fun-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 4px 0 0 #0f172a;
+    }
+    .fun-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 4px 7px 0 0 #0f172a;
+    }
+    .fun-card:active {
+      transform: translate(1px, 2px);
+      box-shadow: 1px 2px 0 0 #0f172a;
+    }
+    .fun-btn {
+      box-shadow: 0 3px 0 0 #0f172a;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .fun-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 #0f172a;
+    }
+  </style>
+</head>
+<body class="bg-[#fafaf9] text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Header Minimalista -->
+  <header class="border-b-2 border-slate-900 bg-white sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="home-btn" type="button" class="flex items-center gap-2 font-black text-xl tracking-tight text-slate-900">
+        <span class="px-2.5 py-0.5 rounded-lg bg-amber-300 border-2 border-slate-900 text-slate-900">LabBase</span>
+        <span>.fun</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="back-hub-btn" type="button" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-900 text-xs sm:text-sm font-bold hover:bg-slate-100 fun-btn">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Todos os Experimentos</span>
+        </button>
+        <button id="about-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 text-xs sm:text-sm font-bold transition">
+          Como funciona
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Dinâmico -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8"></main>
+
+  <!-- Footer -->
+  <footer class="border-t-2 border-slate-900 bg-white py-5 text-center text-xs font-medium text-slate-600">
+    Modelo base de experimentos interativos estilo neal.fun • Adicione novos mini-apps no registro <code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono">EXPERIMENTS</code>
+  </footer>
+
+  <!-- Modal Sobre -->
+  <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-2xl border-2 border-slate-900 max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+        <h2 class="text-lg font-black text-slate-900">Arquitetura do Modelo Base</h2>
+        <button id="close-about-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+        <p>Este template usa um <strong>registro modular de experimentos</strong>: cada mini-jogo ou simulador é um objeto com título, categoria, cor e função <code class="px-1 py-0.5 bg-slate-100 rounded font-mono">render(container)</code>.</p>
+        <p>Para criar um novo experimento no seu repositório, basta duplicar um bloco no array <code class="px-1 py-0.5 bg-slate-100 rounded font-mono">EXPERIMENTS</code> — ele aparece automaticamente na galeria inicial com filtro e rota própria.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Registro de Experimentos (Plugável)
+    // =========================================================================
+    const EXPERIMENTS = [
+      {
+        id: 'spend-fortune',
+        title: 'Gaste R$ 100 Bilhões',
+        tagline: 'Você consegue zerar uma fortuna comprando de cafézinhos a foguetes espaciais?',
+        category: 'simuladores',
+        bg: 'bg-emerald-200',
+        icon: 'banknote',
+        render: renderSpendFortune
+      },
+      {
+        id: 'perfect-circle',
+        title: 'Círculo Perfeito',
+        tagline: 'Desenhe um círculo ao redor do ponto central e veja sua precisão matemática.',
+        category: 'jogos',
+        bg: 'bg-sky-200',
+        icon: 'circle-dot',
+        render: renderPerfectCircle
+      },
+      {
+        id: 'element-alchemy',
+        title: 'Alquimia Infinita',
+        tagline: 'Combine Água, Fogo, Terra e Ar para descobrir novos elementos.',
+        category: 'criativos',
+        bg: 'bg-amber-200',
+        icon: 'sparkles',
+        render: renderElementAlchemy
+      }
+    ];
+
+    const appState = {
+      activeExperimentId: null,
+      filter: 'todos'
+    };
+
+    // =========================================================================
+    // 2. Roteamento Hub <-> Experimento
+    // =========================================================================
+    function openExperiment(id) {
+      appState.activeExperimentId = id;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      appState.activeExperimentId = null;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      const backBtn = document.getElementById('back-hub-btn');
+
+      if (!appState.activeExperimentId) {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('inline-flex');
+        renderHub(root);
+      } else {
+        const exp = EXPERIMENTS.find(e => e.id === appState.activeExperimentId);
+        if (!exp) return goHome();
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('inline-flex');
+        root.innerHTML = '';
+        exp.render(root);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 3. Página Inicial (Hub / Galeria)
+    // =========================================================================
+    function renderHub(root) {
+      const categories = [
+        { id: 'todos', label: 'Todos' },
+        { id: 'simuladores', label: 'Simuladores' },
+        { id: 'jogos', label: 'Jogos' },
+        { id: 'criativos', label: 'Criativos' }
+      ];
+
+      const list = appState.filter === 'todos'
+        ? EXPERIMENTS
+        : EXPERIMENTS.filter(e => e.category === appState.filter);
+
+      root.innerHTML = `
+        <section class="text-center max-w-2xl mx-auto space-y-3 mb-8">
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900">
+            Experimentos Interativos
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600">
+            Pequenos jogos, simuladores e curiosidades na web. Escolha um card abaixo para testar.
+          </p>
+          <div class="pt-3 flex flex-wrap justify-center gap-2">
+            ${categories.map(c => `
+              <button data-cat="${c.id}" type="button"
+                class="px-4 py-1.5 rounded-full border-2 border-slate-900 text-xs sm:text-sm font-bold transition ${appState.filter === c.id ? 'bg-slate-900 text-white' : 'bg-white text-slate-900 hover:bg-slate-100'}">
+                ${c.label}
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${list.map(exp => `
+            <button data-open-exp="${exp.id}" type="button"
+              class="fun-card text-left rounded-2xl border-2 border-slate-900 ${exp.bg} p-6 flex flex-col justify-between min-h-[210px]">
+              <div class="flex items-start justify-between gap-3">
+                <span class="w-12 h-12 rounded-xl bg-white border-2 border-slate-900 flex items-center justify-center">
+                  <i data-lucide="${exp.icon}" class="w-6 h-6 text-slate-900"></i>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/80 border border-slate-900 text-[11px] font-bold uppercase tracking-wide">
+                  ${exp.category}
+                </span>
+              </div>
+              <div class="mt-6 space-y-1.5">
+                <h2 class="text-xl font-black text-slate-900">${exp.title}</h2>
+                <p class="text-sm text-slate-800/90 leading-snug">${exp.tagline}</p>
+              </div>
+            </button>
+          `).join('')}
+        </section>
+      `;
+
+      root.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.filter = btn.dataset.cat;
+          renderApp();
+        });
+      });
+
+      root.querySelectorAll('[data-open-exp]').forEach(btn => {
+        btn.addEventListener('click', () => openExperiment(btn.dataset.openExp));
+      });
+    }
+
+    // =========================================================================
+    // EXPERIMENTO 1: Gaste R$ 100 Bilhões
+    // =========================================================================
+    const FORTUNE_TOTAL = 100_000_000_000;
+    const fortuneItems = [
+      { id: 'cafe', name: 'Café Expresso', price: 8, emoji: '☕' },
+      { id: 'celular', name: 'Smartphone Topo', price: 9_500, emoji: '📱' },
+      { id: 'carro', name: 'Carro Esportivo', price: 1_200_000, emoji: '🏎️' },
+      { id: 'apartamento', name: 'Cobertura de Luxo', price: 18_000_000, emoji: '🏙️' },
+      { id: 'iate', name: 'Superiate', price: 450_000_000, emoji: '🛥️' },
+      { id: 'foguete', name: 'Foguete Espacial', price: 3_500_000_000, emoji: '🚀' }
+    ];
+    const fortuneCart = {};
+
+    function formatBRL(v) {
+      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
+    function renderSpendFortune(container) {
+      const spent = fortuneItems.reduce((acc, item) => acc + (fortuneCart[item.id] || 0) * item.price, 0);
+      const remaining = FORTUNE_TOTAL - spent;
+      const pctSpent = Math.min(100, (spent / FORTUNE_TOTAL) * 100);
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="rounded-2xl border-2 border-slate-900 bg-emerald-300 p-6 text-center space-y-2 sticky top-20 z-20 shadow-md">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Saldo Restante</p>
+            <div class="text-2xl sm:text-4xl font-black text-slate-900">${formatBRL(remaining)}</div>
+            <div class="max-w-md mx-auto h-3 bg-white rounded-full border-2 border-slate-900 overflow-hidden">
+              <div class="h-full bg-slate-900 transition-all" style="width: ${pctSpent}%"></div>
+            </div>
+            <div class="flex items-center justify-center gap-4 text-xs font-bold text-slate-800 pt-1">
+              <span>Gasto: ${pctSpent.toFixed(2)}%</span>
+              <button id="fortune-reset" type="button" class="underline hover:text-slate-950">Zerar compras</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${fortuneItems.map(item => {
+              const qty = fortuneCart[item.id] || 0;
+              const canBuy = remaining >= item.price;
+              return `
+                <div class="rounded-2xl border-2 border-slate-900 bg-white p-5 flex flex-col justify-between space-y-4">
+                  <div class="text-center space-y-1">
+                    <div class="text-4xl">${item.emoji}</div>
+                    <h3 class="font-black text-lg text-slate-900">${item.name}</h3>
+                    <p class="text-sm font-bold text-emerald-700">${formatBRL(item.price)}</p>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <button data-sell="${item.id}" type="button" ${qty === 0 ? 'disabled' : ''}
+                      class="px-3.5 py-1.5 rounded-xl border-2 border-slate-900 font-bold text-sm ${qty === 0 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-rose-200 hover:bg-rose-300 fun-btn'}">
+                      Vender
+                    </button>
+                    <span class="font-black text-base min-w-[2.5rem] text-center">${qty}</span>
+                    <button data-buy="${item.id}" type="button" ${!canBuy ? 'disabled' : ''}
+                      class="px-3.5 py-1.5 rounded-xl border-2 border-slate-900 font-bold text-sm ${!canBuy ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-emerald-300 hover:bg-emerald-400 fun-btn'}">
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('fortune-reset').addEventListener('click', () => {
+        Object.keys(fortuneCart).forEach(k => delete fortuneCart[k]);
+        renderSpendFortune(container);
+      });
+
+      container.querySelectorAll('[data-buy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.buy;
+          fortuneCart[id] = (fortuneCart[id] || 0) + 1;
+          renderSpendFortune(container);
+        });
+      });
+
+      container.querySelectorAll('[data-sell]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.sell;
+          if ((fortuneCart[id] || 0) > 0) fortuneCart[id] -= 1;
+          renderSpendFortune(container);
+        });
+      });
+    }
+
+    // =========================================================================
+    // EXPERIMENTO 2: Círculo Perfeito
+    // =========================================================================
+    let bestCircleScore = 0;
+
+    function renderPerfectCircle(container) {
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-4 text-center">
+          <div class="space-y-1">
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900">Desenhe um Círculo Perfeito</h1>
+            <p class="text-sm text-slate-600">Clique e arraste (ou use o dedo) ao redor do ponto central sem soltar.</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 text-sm font-bold">
+            <div class="px-4 py-1.5 rounded-xl bg-white border-2 border-slate-900">
+              Precisão: <span id="circle-score" class="text-blue-600">—</span>
+            </div>
+            <div class="px-4 py-1.5 rounded-xl bg-amber-200 border-2 border-slate-900">
+              Recorde: <span id="circle-best">${bestCircleScore ? bestCircleScore.toFixed(1) + '%' : '—'}</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-slate-900 bg-white overflow-hidden touch-none">
+            <canvas id="circle-canvas" class="w-full h-80 sm:h-96 block cursor-crosshair"></canvas>
+          </div>
+
+          <p id="circle-feedback" class="text-sm font-semibold text-slate-700">Comece a desenhar ao redor do ponto azul.</p>
+        </div>
+      `;
+
+      const canvas = document.getElementById('circle-canvas');
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let points = [];
+
+      function sizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        drawScene();
+      }
+
+      function drawScene() {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Ponto central
+        ctx.fillStyle = '#2563eb';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (points.length < 2) return;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) {
+          ctx.lineTo(points[i].x, points[i].y);
+        }
+        ctx.stroke();
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function evaluateCircle() {
+        const scoreEl = document.getElementById('circle-score');
+        const bestEl = document.getElementById('circle-best');
+        const fbEl = document.getElementById('circle-feedback');
+
+        if (points.length < 15) {
+          scoreEl.textContent = '0%';
+          fbEl.textContent = 'Traço muito curto! Tente dar a volta completa.';
+          return;
+        }
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const radii = points.map(p => Math.hypot(p.x - cx, p.y - cy));
+        const avgR = radii.reduce((a, b) => a + b, 0) / radii.length;
+        if (avgR < 20) {
+          scoreEl.textContent = '0%';
+          fbEl.textContent = 'Muito perto do centro! Faça um círculo maior.';
+          return;
+        }
+
+        const avgDev = radii.reduce((a, r) => a + Math.abs(r - avgR), 0) / radii.length;
+        const closeGap = Math.hypot(points[0].x - points[points.length - 1].x, points[0].y - points[points.length - 1].y);
+        const penalty = (avgDev / avgR) * 140 + (closeGap / avgR) * 18;
+        const score = Math.max(0, Math.min(99.9, 100 - penalty));
+
+        scoreEl.textContent = `${score.toFixed(1)}%`;
+        if (score > bestCircleScore) {
+          bestCircleScore = score;
+          bestEl.textContent = `${bestCircleScore.toFixed(1)}%`;
+          fbEl.textContent = score >= 90 ? 'Incrível! Novo recorde!' : 'Novo recorde pessoal!';
+        } else {
+          fbEl.textContent = score >= 85 ? 'Excelente traço!' : 'Tente manter a distância constante do centro.';
+        }
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        points = [getPos(e)];
+        drawScene();
+      }
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        points.push(getPos(e));
+        drawScene();
+      }
+      function endDraw() {
+        if (!drawing) return;
+        drawing = false;
+        evaluateCircle();
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+      window.addEventListener('resize', sizeCanvas);
+
+      sizeCanvas();
+    }
+
+    // =========================================================================
+    // EXPERIMENTO 3: Alquimia Infinita
+    // =========================================================================
+    const RECIPES = {
+      'Água+Fogo': { name: 'Vapor', emoji: '💨' },
+      'Água+Terra': { name: 'Lama', emoji: '🟤' },
+      'Fogo+Terra': { name: 'Lava', emoji: '🌋' },
+      'Ar+Fogo': { name: 'Energia', emoji: '⚡' },
+      'Ar+Terra': { name: 'Poeira', emoji: '🌪️' },
+      'Ar+Vapor': { name: 'Nuvem', emoji: '☁️' },
+      'Água+Lava': { name: 'Pedra', emoji: '🪨' },
+      'Nuvem+Terra': { name: 'Planta', emoji: '🌱' },
+      'Fogo+Planta': { name: 'Cinzas', emoji: '🌫️' },
+      'Energia+Lama': { name: 'Vida', emoji: '🧬' },
+      'Pedra+Fogo': { name: 'Metal', emoji: '⚙️' },
+      'Metal+Energia': { name: 'Robô', emoji: '🤖' }
+    };
+
+    const BASE_ELEMENTS = [
+      { name: 'Água', emoji: '💧' },
+      { name: 'Fogo', emoji: '🔥' },
+      { name: 'Terra', emoji: '🌍' },
+      { name: 'Ar', emoji: '🌬️' }
+    ];
+
+    let discovered = [...BASE_ELEMENTS];
+    let slotA = null;
+    let slotB = null;
+    let alchemyMsg = 'Selecione 2 elementos para combinar.';
+
+    function renderElementAlchemy(container) {
+      const totalPossible = BASE_ELEMENTS.length + Object.keys(RECIPES).length;
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-black text-slate-900">Alquimia Infinita</h1>
+              <p class="text-sm text-slate-600">Descobertos: <strong>${discovered.length} / ${totalPossible}</strong></p>
+            </div>
+            <button id="alchemy-reset" type="button" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-900 text-xs font-bold hover:bg-slate-100 fun-btn">
+              Resetar
+            </button>
+          </div>
+
+          <!-- Bancada de Combinação -->
+          <div class="rounded-2xl border-2 border-slate-900 bg-amber-200 p-6 text-center space-y-4">
+            <div class="flex items-center justify-center gap-3 sm:gap-5 flex-wrap">
+              <div class="min-w-[130px] px-4 py-3 rounded-xl bg-white border-2 border-slate-900 font-bold text-sm">
+                ${slotA ? `${slotA.emoji} ${slotA.name}` : 'Elemento 1'}
+              </div>
+              <span class="text-2xl font-black">+</span>
+              <div class="min-w-[130px] px-4 py-3 rounded-xl bg-white border-2 border-slate-900 font-bold text-sm">
+                ${slotB ? `${slotB.emoji} ${slotB.name}` : 'Elemento 2'}
+              </div>
+            </div>
+            <p class="text-sm font-bold text-slate-900">${alchemyMsg}</p>
+          </div>
+
+          <!-- Inventário de Elementos -->
+          <div class="flex flex-wrap gap-2.5">
+            ${discovered.map(el => `
+              <button data-el="${el.name}" type="button"
+                class="px-4 py-2 rounded-xl bg-white border-2 border-slate-900 font-bold text-sm hover:bg-slate-100 fun-btn inline-flex items-center gap-2">
+                <span>${el.emoji}</span>
+                <span>${el.name}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('alchemy-reset').addEventListener('click', () => {
+        discovered = [...BASE_ELEMENTS];
+        slotA = null;
+        slotB = null;
+        alchemyMsg = 'Selecione 2 elementos para combinar.';
+        renderElementAlchemy(container);
+      });
+
+      container.querySelectorAll('[data-el]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = discovered.find(d => d.name === btn.dataset.el);
+          if (!slotA) {
+            slotA = el;
+            alchemyMsg = 'Agora escolha o segundo elemento.';
+          } else {
+            slotB = el;
+            const key = [slotA.name, slotB.name].sort((a, b) => a.localeCompare(b, 'pt-BR')).join('+');
+            const result = RECIPES[key];
+            if (result) {
+              const isNew = !discovered.some(d => d.name === result.name);
+              if (isNew) discovered.push(result);
+              alchemyMsg = isNew
+                ? `Novo elemento descoberto: ${result.emoji} ${result.name}!`
+                : `Resultado: ${result.emoji} ${result.name}`;
+            } else {
+              alchemyMsg = `${slotA.name} + ${slotB.name} não reagiram. Tente outra dupla!`;
+            }
+            slotA = null;
+            slotB = null;
+          }
+          renderElementAlchemy(container);
+        });
+      });
+    }
+
+    // =========================================================================
+    // Listeners Globais
+    // =========================================================================
+    document.getElementById('home-btn').addEventListener('click', goHome);
+    document.getElementById('back-hub-btn').addEventListener('click', goHome);
+
+    const aboutModal = document.getElementById('about-modal');
+    document.getElementById('about-btn').addEventListener('click', () => {
+      aboutModal.classList.remove('hidden');
+      aboutModal.classList.add('flex');
+    });
+    document.getElementById('close-about-btn').addEventListener('click', () => {
+      aboutModal.classList.add('hidden');
+      aboutModal.classList.remove('flex');
+    });
+
+    window.addEventListener('load', renderApp);
+    renderApp();
+  </script>
+</body>
+</html>

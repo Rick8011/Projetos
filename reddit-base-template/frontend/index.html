@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForoBase — Modelo Estilo Reddit</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .thread-line {
+      width: 2px;
+      background-color: #e2e8f0;
+      transition: background-color 0.15s ease;
+    }
+    .thread-branch:hover > .thread-gutter > .thread-line {
+      background-color: #f97316;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Abrir menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <button id="logo-btn" type="button" class="flex items-center gap-2 font-bold text-lg tracking-tight text-slate-900">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white flex items-center justify-center text-sm font-bold">f/</span>
+          <span class="hidden sm:inline">ForoBase</span>
+        </button>
+      </div>
+
+      <!-- Busca -->
+      <div class="flex-1 max-w-xl">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="search-input" type="search" placeholder="Buscar posts, comunidades ou flairs..."
+            class="w-full pl-9 pr-3 py-1.5 bg-slate-100 hover:bg-slate-200/70 focus:bg-white border border-transparent focus:border-orange-500 rounded-full text-sm outline-none transition" />
+        </div>
+      </div>
+
+      <!-- Ações do Usuário -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="nav-submit-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Criar Post</span>
+        </button>
+        <div id="user-nav-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout Principal -->
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Sidebar Esquerda (Desktop) -->
+    <aside id="left-sidebar" class="hidden lg:block lg:col-span-3 space-y-4">
+      <div id="sidebar-content"></div>
+    </aside>
+
+    <!-- Conteúdo Central -->
+    <main id="main-content" class="lg:col-span-6 space-y-4 min-w-0"></main>
+
+    <!-- Sidebar Direita -->
+    <aside id="right-sidebar" class="hidden lg:block lg:col-span-3 space-y-4"></aside>
+  </div>
+
+  <!-- Drawer Mobile -->
+  <div id="mobile-drawer" class="fixed inset-0 z-40 hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-slate-900/50"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-white p-4 overflow-y-auto shadow-xl">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
+        <span class="font-bold text-slate-900">Navegação</span>
+        <button id="close-drawer-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="mobile-sidebar-content"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Autenticação -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="auth-modal-title" class="text-lg font-bold text-slate-900">Entrar no ForoBase</h2>
+        <button id="close-auth-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="auth-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nome de usuário</label>
+          <input id="auth-username" type="text" required minlength="3" placeholder="ex: dev_brasil"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-orange-500 outline-none" />
+        </div>
+        <div id="auth-email-group" class="hidden">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">E-mail</label>
+          <input id="auth-email" type="email" placeholder="voce@exemplo.com"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-orange-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Senha</label>
+          <input id="auth-password" type="password" required minlength="4" placeholder="••••••••"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-orange-500 outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white font-semibold text-sm transition">
+          <span id="auth-submit-label">Entrar</span>
+        </button>
+      </form>
+      <p class="mt-4 text-center text-xs text-slate-600">
+        <span id="auth-switch-text">Não tem conta?</span>
+        <button id="auth-switch-btn" type="button" class="text-orange-600 font-semibold hover:underline ml-1">Criar conta</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal Arquitetura & SQL -->
+  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl border border-slate-200">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-orange-600"></i>
+          <h2 class="text-base font-bold text-slate-900">Estrutura das Páginas &amp; Schema SQL</h2>
+        </div>
+        <button id="close-blueprint-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
+        <div>
+          <h3 class="font-bold text-slate-900 mb-2">Rotas e Páginas</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            <li><code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono">#/</code> — Feed Principal (filtros Em alta, Recentes, Mais votados + busca)</li>
+            <li><code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono">#/c/:slug</code> — Página da Comunidade (banner, regras, botão participar)</li>
+            <li><code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono">#/post/:id</code> — Detalhe do Post + Árvore recursiva de comentários</li>
+            <li><code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono">#/submit</code> — Criar novo Post (Texto, Link ou Imagem)</li>
+            <li><code class="px-1.5 py-0.5 bg-slate-100 rounded font-mono">#/u/:username</code> — Perfil do Usuário (Karma, Posts, Comentários, Salvos)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 mb-2">Tabelas SQL (PostgreSQL)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">users</div>
+              <div class="text-slate-600 mt-0.5">id, username, email, password_hash, karma, created_at</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">communities</div>
+              <div class="text-slate-600 mt-0.5">id, slug, name, description, rules (JSONB), member_count</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">posts</div>
+              <div class="text-slate-600 mt-0.5">id, community_id, author_id, title, content, post_type, flair, score, comment_count</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">comments</div>
+              <div class="text-slate-600 mt-0.5">id, post_id, author_id, parent_id (FK recursiva), content, score, depth</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">votes</div>
+              <div class="text-slate-600 mt-0.5">id, user_id, target_type, target_id, value (-1 | 1), UNIQUE</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900">community_members &amp; saved_posts</div>
+              <div class="text-slate-600 mt-0.5">Relacionamentos N:N para membros e posts salvos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // Estado Inicial (Simulação em memória equivalente ao PostgreSQL + seed.sql)
+    // =========================================================================
+    const state = {
+      currentUser: { username: 'ana_dev', karma: 1420, bio: 'Engenheira de software e entusiasta de PostgreSQL.' },
+      authMode: 'login',
+      route: { page: 'feed', param: null },
+      sort: 'hot',
+      search: '',
+      profileTab: 'posts',
+      joinedCommunities: new Set(['programacao', 'tecnologia']),
+      savedPosts: new Set(['p1']),
+      userVotes: { p1: 1, c1: 1 },
+      collapsedComments: new Set(),
+      replyingTo: null,
+
+      communities: [
+        {
+          slug: 'programacao',
+          name: 'Programação',
+          color: 'bg-indigo-600',
+          members: 12450,
+          description: 'Discussões sobre código, arquitetura, bancos de dados e carreira dev.',
+          rules: [
+            'Seja respeitoso nos code reviews e debates técnicos.',
+            'Inclua contexto e código reproduzível ao pedir ajuda.',
+            'Sem spam ou autopromoção excessiva.'
+          ]
+        },
+        {
+          slug: 'design',
+          name: 'Design & UI/UX',
+          color: 'bg-pink-600',
+          members: 6820,
+          description: 'Interfaces, tipografia, sistemas de design e usabilidade.',
+          rules: [
+            'Dê feedback construtivo e objetivo.',
+            'Cite créditos ao compartilhar referências visuais.'
+          ]
+        },
+        {
+          slug: 'tecnologia',
+          name: 'Tecnologia',
+          color: 'bg-emerald-600',
+          members: 28900,
+          description: 'Notícias, hardware, inteligência artificial e tendências do setor.',
+          rules: [
+            'Use fontes confiáveis ao postar links.',
+            'Mantenha títulos objetivos e sem clickbait.'
+          ]
+        },
+        {
+          slug: 'brasil',
+          name: 'Brasil Geral',
+          color: 'bg-amber-600',
+          members: 41200,
+          description: 'Espaço aberto para conversas, cultura, curiosidades e cotidiano.',
+          rules: [
+            'Respeite as regras básicas de convivência.',
+            'Evite desinformação.'
+          ]
+        }
+      ],
+
+      posts: [
+        {
+          id: 'p1',
+          community: 'programacao',
+          author: 'ana_dev',
+          title: 'Por que usar adjacency list (parent_id) + índice composto para comentários estilo Reddit?',
+          content: 'Para a maioria das aplicações, uma tabela `comments` com `parent_id` autorreferenciado e índice em `(post_id, parent_id)` já resolve milhares de comentários com latência mínima.\n\nNo backend, basta buscar todos os comentários do post em uma única query e montar a árvore em O(n) usando um Map por `id`.',
+          postType: 'text',
+          mediaUrl: '',
+          flair: 'Banco de Dados',
+          score: 142,
+          createdAt: Date.now() - 1000 * 60 * 60 * 3
+        },
+        {
+          id: 'p2',
+          community: 'design',
+          author: 'lucas_ui',
+          title: 'Dica de UI: linhas guia clicáveis para colapsar threads de comentários longas',
+          content: 'Em fóruns com respostas aninhadas, tornar a barra vertical clicável melhora muito a leitura no celular e no desktop. Teste clicar na linha cinza/laranja à esquerda dos comentários aqui mesmo!',
+          postType: 'text',
+          mediaUrl: '',
+          flair: 'UX',
+          score: 87,
+          createdAt: Date.now() - 1000 * 60 * 60 * 7
+        },
+        {
+          id: 'p3',
+          community: 'tecnologia',
+          author: 'marina_br',
+          title: 'Checklist essencial para colocar um fórum em produção com PostgreSQL e Node.js',
+          content: '1. Índices parciais para `WHERE is_deleted = FALSE`\n2. Constraint `UNIQUE (user_id, target_type, target_id)` na tabela de votos para evitar voto duplicado em concorrência\n3. Transações SQL ao atualizar contadores (`score`, `comment_count`, `member_count`).',
+          postType: 'link',
+          mediaUrl: 'https://www.postgresql.org/docs/',
+          flair: 'Arquitetura',
+          score: 215,
+          createdAt: Date.now() - 1000 * 60 * 60 * 14
+        },
+        {
+          id: 'p4',
+          community: 'brasil',
+          author: 'carlos_sp',
+          title: 'Qual projeto open-source brasileiro você mais recomenda acompanhar em 2026?',
+          content: 'Estou montando uma lista de repositórios ativos mantidos pela comunidade brasileira para contribuir nos fins de semana.',
+          postType: 'text',
+          mediaUrl: '',
+          flair: 'Discussão',
+          score: 54,
+          createdAt: Date.now() - 1000 * 60 * 45
+        }
+      ],
+
+      comments: [
+        {
+          id: 'c1',
+          postId: 'p1',
+          parentId: null,
+          author: 'lucas_ui',
+          content: 'Concordo! Montar a árvore em O(n) no backend ou frontend evita múltiplas queries e mantém a ordenação por score super previsível.',
+          score: 24,
+          createdAt: Date.now() - 1000 * 60 * 60 * 2.5
+        },
+        {
+          id: 'c2',
+          postId: 'p1',
+          parentId: 'c1',
+          author: 'ana_dev',
+          content: 'Exato! E se o post crescer para dezenas de milhares de comentários, dá para paginar apenas os comentários raiz (`parent_id IS NULL`).',
+          score: 11,
+          createdAt: Date.now() - 1000 * 60 * 60 * 2
+        },
+        {
+          id: 'c3',
+          postId: 'p1',
+          parentId: 'c2',
+          author: 'marina_br',
+          content: 'Boa sacada. Paginar raízes + carregar subárvores sob demanda mantém a página leve.',
+          score: 6,
+          createdAt: Date.now() - 1000 * 60 * 60 * 1.2
+        },
+        {
+          id: 'c4',
+          postId: 'p1',
+          parentId: null,
+          author: 'carlos_sp',
+          content: 'Vale também limitar a profundidade visual no CSS depois de ~6 níveis para não espremer o texto no mobile.',
+          score: 9,
+          createdAt: Date.now() - 1000 * 60 * 50
+        },
+        {
+          id: 'c5',
+          postId: 'p2',
+          parentId: null,
+          author: 'marina_br',
+          content: 'Testei aqui e o feedback visual laranja no hover da linha ajuda muito a saber qual ramo vai fechar.',
+          score: 15,
+          createdAt: Date.now() - 1000 * 60 * 60 * 5
+        }
+      ]
+    };
+
+    // =========================================================================
+    // Utilitários
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function timeAgo(ts) {
+      const diffMin = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+      if (diffMin < 60) return `há ${diffMin} min`;
+      const diffH = Math.floor(diffMin / 60);
+      if (diffH < 24) return `há ${diffH} h`;
+      return `há ${Math.floor(diffH / 24)} d`;
+    }
+
+    function formatMembers(n) {
+      return n >= 1000 ? `${(n / 1000).toFixed(1).replace('.0', '')}k` : String(n);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function getCommunity(slug) {
+      return state.communities.find(c => c.slug === slug) || state.communities[0];
+    }
+
+    function getPostCommentCount(postId) {
+      return state.comments.filter(c => c.postId === postId).length;
+    }
+
+    function hotScore(post) {
+      const hours = Math.max(1, (Date.now() - post.createdAt) / 3600000);
+      return (post.score + getPostCommentCount(post.id) * 2) / Math.pow(hours + 2, 1.3);
+    }
+
+    function navigate(page, param = null) {
+      state.route = { page, param };
+      state.replyingTo = null;
+      closeMobileDrawer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // Ações de Estado (Votos, Salvar, Comunidades, Posts, Comentários)
+    // =========================================================================
+    function requireAuth() {
+      if (state.currentUser) return true;
+      openAuthModal('login');
+      showToast('Faça login para interagir.');
+      return false;
+    }
+
+    function toggleVote(targetId, value, isComment = false) {
+      if (!requireAuth()) return;
+      const item = isComment
+        ? state.comments.find(c => c.id === targetId)
+        : state.posts.find(p => p.id === targetId);
+      if (!item) return;
+
+      const prev = state.userVotes[targetId] || 0;
+      if (prev === value) {
+        item.score -= value;
+        delete state.userVotes[targetId];
+      } else {
+        item.score += value - prev;
+        state.userVotes[targetId] = value;
+      }
+      render();
+    }
+
+    function toggleSave(postId) {
+      if (!requireAuth()) return;
+      if (state.savedPosts.has(postId)) {
+        state.savedPosts.delete(postId);
+        showToast('Removido dos salvos.');
+      } else {
+        state.savedPosts.add(postId);
+        showToast('Post salvo no seu perfil.');
+      }
+      render();
+    }
+
+    function toggleJoin(slug) {
+      if (!requireAuth()) return;
+      const comm = getCommunity(slug);
+      if (state.joinedCommunities.has(slug)) {
+        state.joinedCommunities.delete(slug);
+        comm.members = Math.max(0, comm.members - 1);
+        showToast(`Você saiu de c/${slug}`);
+      } else {
+        state.joinedCommunities.add(slug);
+        comm.members += 1;
+        showToast(`Você entrou em c/${slug}!`);
+      }
+      render();
+    }
+
+    function sharePost(postId) {
+      const url = `${window.location.href.split('#')[0]}#/post/${postId}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Link copiado!')).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Link copiado!'); }
+      catch { showToast('Não foi possível copiar.'); }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // Renderização: Componentes Compartilhados
+    // =========================================================================
+    function renderUserNav() {
+      const container = document.getElementById('user-nav-area');
+      if (!state.currentUser) {
+        container.innerHTML = `
+          <button id="open-login-btn" type="button"
+            class="px-3.5 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 text-sm font-semibold text-slate-800 transition">
+            Entrar
+          </button>`;
+        document.getElementById('open-login-btn').addEventListener('click', () => openAuthModal('login'));
+        return;
+      }
+      container.innerHTML = `
+        <div class="flex items-center gap-1.5">
+          <button id="nav-profile-btn" type="button"
+            class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full hover:bg-slate-100 border border-slate-200 transition">
+            <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center">
+              ${escapeHtml(state.currentUser.username[0].toUpperCase())}
+            </span>
+            <span class="hidden md:inline text-xs font-semibold text-slate-800">u/${escapeHtml(state.currentUser.username)}</span>
+            <span class="hidden md:inline text-[11px] text-orange-600 font-semibold">${state.currentUser.karma}</span>
+          </button>
+          <button id="logout-btn" type="button" title="Sair"
+            class="p-1.5 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>`;
+      document.getElementById('nav-profile-btn').addEventListener('click', () => navigate('profile', state.currentUser.username));
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        state.currentUser = null;
+        showToast('Você saiu da conta.');
+        render();
+      });
+    }
+
+    function buildLeftSidebarHTML() {
+      const isFeed = state.route.page === 'feed';
+      const activeComm = state.route.page === 'community' ? state.route.param : null;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 space-y-1">
+          <button data-nav="feed" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition ${isFeed ? 'bg-orange-50 text-orange-700 font-semibold' : 'text-slate-700 hover:bg-slate-100'}">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span>Feed Principal</span>
+          </button>
+          <button data-nav="submit" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition ${state.route.page === 'submit' ? 'bg-orange-50 text-orange-700 font-semibold' : 'text-slate-700 hover:bg-slate-100'}">
+            <i data-lucide="pen-square" class="w-4 h-4"></i>
+            <span>Criar Post</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 mt-3">
+          <div class="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Comunidades</div>
+          <div class="space-y-1">
+            ${state.communities.map(c => `
+              <button data-comm="${c.slug}" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm transition ${activeComm === c.slug ? 'bg-slate-100 font-semibold text-slate-900' : 'text-slate-700 hover:bg-slate-50'}">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-6 h-6 rounded-full ${c.color} text-white text-[11px] font-bold flex items-center justify-center shrink-0">c/</span>
+                  <span class="truncate">c/${escapeHtml(c.slug)}</span>
+                </span>
+                <span class="text-xs text-slate-400 shrink-0">${formatMembers(c.members)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 mt-3">
+          <button data-blueprint="open" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <span class="flex items-center gap-2">
+              <i data-lucide="database" class="w-4 h-4 text-orange-600"></i>
+              <span>Estrutura &amp; SQL</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function bindSidebarEvents(root) {
+      root.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.nav));
+      });
+      root.querySelectorAll('[data-comm]').forEach(btn => {
+        btn.addEventListener('click', () => navigate('community', btn.dataset.comm));
+      });
+      root.querySelectorAll('[data-blueprint="open"]').forEach(btn => {
+        btn.addEventListener('click', openBlueprintModal);
+      });
+    }
+
+    function renderPostCard(post, isDetail = false) {
+      const comm = getCommunity(post.community);
+      const vote = state.userVotes[post.id] || 0;
+      const isSaved = state.savedPosts.has(post.id);
+      const commentCount = getPostCommentCount(post.id);
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 transition overflow-hidden">
+          <div class="p-4 flex gap-3">
+            <!-- Coluna de Votos -->
+            <div class="flex flex-col items-center gap-1 pt-0.5 shrink-0">
+              <button data-vote-post="${post.id}" data-val="1" type="button" aria-label="Upvote"
+                class="p-1.5 rounded-lg transition ${vote === 1 ? 'text-orange-600 bg-orange-50' : 'text-slate-400 hover:bg-slate-100 hover:text-orange-600'}">
+                <i data-lucide="arrow-big-up" class="w-5 h-5"></i>
+              </button>
+              <span class="text-xs font-bold ${vote === 1 ? 'text-orange-600' : vote === -1 ? 'text-indigo-600' : 'text-slate-700'}">
+                ${post.score}
+              </span>
+              <button data-vote-post="${post.id}" data-val="-1" type="button" aria-label="Downvote"
+                class="p-1.5 rounded-lg transition ${vote === -1 ? 'text-indigo-600 bg-indigo-50' : 'text-slate-400 hover:bg-slate-100 hover:text-indigo-600'}">
+                <i data-lucide="arrow-big-down" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+            <!-- Corpo do Post -->
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 mb-1.5">
+                <button data-open-comm="${comm.slug}" type="button" class="inline-flex items-center gap-1.5 font-semibold text-slate-800 hover:underline">
+                  <span class="w-4 h-4 rounded-full ${comm.color} text-white text-[9px] font-bold flex items-center justify-center">c</span>
+                  c/${escapeHtml(comm.slug)}
+                </button>
+                <span>•</span>
+                <span>Postado por <button data-open-user="${escapeHtml(post.author)}" type="button" class="hover:underline font-medium text-slate-700">u/${escapeHtml(post.author)}</button></span>
+                <span>•</span>
+                <span>${timeAgo(post.createdAt)}</span>
+                ${post.flair ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium text-[11px]">${escapeHtml(post.flair)}</span>` : ''}
+              </div>
+
+              ${isDetail
+                ? `<h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-2">${escapeHtml(post.title)}</h1>`
+                : `<button data-open-post="${post.id}" type="button" class="text-left block w-full group">
+                     <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-orange-700 leading-snug mb-1.5 transition">${escapeHtml(post.title)}</h2>
+                   </button>`
+              }
+
+              ${post.postType === 'link' && post.mediaUrl ? `
+                <a href="${escapeHtml(post.mediaUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:underline bg-blue-50 px-2.5 py-1.5 rounded-lg mb-2 break-all">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>${escapeHtml(post.mediaUrl)}</span>
+                </a>
+              ` : ''}
+
+              ${post.postType === 'image' && post.mediaUrl ? `
+                <div class="my-2 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                  <img src="${escapeHtml(post.mediaUrl)}" alt="${escapeHtml(post.title)}" class="max-h-96 w-full object-cover" />
+                </div>
+              ` : ''}
+
+              ${post.content ? `
+                <p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed ${isDetail ? '' : 'line-clamp-3'}">${escapeHtml(post.content)}</p>
+              ` : ''}
+
+              <!-- Barra de Ações -->
+              <div class="mt-3 pt-2 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
+                <button data-open-post="${post.id}" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition">
+                  <i data-lucide="message-square" class="w-4 h-4"></i>
+                  <span>${commentCount} ${commentCount === 1 ? 'comentário' : 'comentários'}</span>
+                </button>
+                <button data-share-post="${post.id}" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                  <span>Compartilhar</span>
+                </button>
+                <button data-save-post="${post.id}" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition ${isSaved ? 'text-amber-600 bg-amber-50' : 'hover:bg-slate-100'}">
+                  <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  <span>${isSaved ? 'Salvo' : 'Salvar'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindPostEvents(root) {
+      root.querySelectorAll('[data-vote-post]').forEach(btn => {
+        btn.addEventListener('click', () => toggleVote(btn.dataset.votePost, Number(btn.dataset.val), false));
+      });
+      root.querySelectorAll('[data-open-post]').forEach(btn => {
+        btn.addEventListener('click', () => navigate('post', btn.dataset.openPost));
+      });
+      root.querySelectorAll('[data-open-comm]').forEach(btn => {
+        btn.addEventListener('click', () => navigate('community', btn.dataset.openComm));
+      });
+      root.querySelectorAll('[data-open-user]').forEach(btn => {
+        btn.addEventListener('click', () => navigate('profile', btn.dataset.openUser));
+      });
+      root.querySelectorAll('[data-share-post]').forEach(btn => {
+        btn.addEventListener('click', () => sharePost(btn.dataset.sharePost));
+      });
+      root.querySelectorAll('[data-save-post]').forEach(btn => {
+        btn.addEventListener('click', () => toggleSave(btn.dataset.savePost));
+      });
+    }
+
+    // =========================================================================
+    // Views: Feed, Comunidade, Post Detail, Criar Post, Perfil
+    // =========================================================================
+    function getFilteredPosts(communitySlug = null) {
+      const q = state.search.trim().toLowerCase();
+      let list = state.posts.filter(p => {
+        if (communitySlug && p.community !== communitySlug) return false;
+        if (!q) return true;
+        return p.title.toLowerCase().includes(q) ||
+          p.content.toLowerCase().includes(q) ||
+          p.community.toLowerCase().includes(q) ||
+          (p.flair && p.flair.toLowerCase().includes(q));
+      });
+      if (state.sort === 'new') return list.sort((a, b) => b.createdAt - a.createdAt);
+      if (state.sort === 'top') return list.sort((a, b) => b.score - a.score);
+      return list.sort((a, b) => hotScore(b) - hotScore(a));
+    }
+
+    function renderSortBar() {
+      const tabs = [
+        { id: 'hot', label: 'Em alta', icon: 'flame' },
+        { id: 'new', label: 'Recentes', icon: 'clock' },
+        { id: 'top', label: 'Mais votados', icon: 'trending-up' }
+      ];
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-2 flex items-center gap-1.5">
+          ${tabs.map(t => `
+            <button data-sort="${t.id}" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition ${state.sort === t.id ? 'bg-orange-50 text-orange-700' : 'text-slate-600 hover:bg-slate-100'}">
+              <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+              <span>${t.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderFeedView(communitySlug = null) {
+      const main = document.getElementById('main-content');
+      const right = document.getElementById('right-sidebar');
+      const posts = getFilteredPosts(communitySlug);
+      const comm = communitySlug ? getCommunity(communitySlug) : null;
+
+      let headerHTML = '';
+      if (comm) {
+        const isJoined = state.joinedCommunities.has(comm.slug);
+        headerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="h-20 ${comm.color}"></div>
+            <div class="px-5 pb-4 -mt-6 flex flex-wrap items-end justify-between gap-3">
+              <div class="flex items-end gap-3">
+                <div class="w-14 h-14 rounded-2xl ${comm.color} border-4 border-white text-white font-bold text-xl flex items-center justify-center shadow-sm">
+                  c/
+                </div>
+                <div class="pt-6">
+                  <h1 class="text-xl font-bold text-slate-900">${escapeHtml(comm.name)}</h1>
+                  <p class="text-xs text-slate-500">c/${escapeHtml(comm.slug)} • ${comm.members.toLocaleString('pt-BR')} membros</p>
+                </div>
+              </div>
+              <button id="join-comm-btn" type="button"
+                class="px-4 py-1.5 rounded-full text-sm font-semibold transition ${isJoined ? 'border border-slate-300 text-slate-700 hover:bg-slate-100' : 'bg-orange-600 text-white hover:bg-orange-700'}">
+                ${isJoined ? 'Membro' : 'Participar'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      main.innerHTML = `
+        ${headerHTML}
+        ${renderSortBar()}
+        ${posts.length ? posts.map(p => renderPostCard(p, false)).join('') : `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-slate-600 font-medium">Nenhum post encontrado.</p>
+            <button id="empty-create-btn" type="button" class="mt-3 px-4 py-2 rounded-full bg-orange-600 text-white text-sm font-semibold hover:bg-orange-700">
+              Criar primeiro post
+            </button>
+          </div>
+        `}
+      `;
+
+      // Sidebar direita contextual
+      if (comm) {
+        right.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Sobre c/${escapeHtml(comm.slug)}</h2>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(comm.description)}</p>
+            <div class="pt-2 border-t border-slate-100">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Regras</h3>
+              <ol class="space-y-1.5 text-xs text-slate-600 list-decimal list-inside">
+                ${comm.rules.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+        `;
+      } else {
+        right.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h2 class="text-sm font-bold text-slate-900">Bem-vindo ao ForoBase</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Modelo base interativo de fórum estilo Reddit. Vote nos posts, explore comunidades, colapse threads de comentários e crie novas publicações.
+            </p>
+            <button id="right-create-btn" type="button" class="w-full py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold transition">
+              Criar Novo Post
+            </button>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Estatísticas do Mock</h3>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-slate-50">
+                <div class="text-base font-bold text-slate-900">${state.posts.length}</div>
+                <div class="text-[11px] text-slate-500">Posts</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50">
+                <div class="text-base font-bold text-slate-900">${state.comments.length}</div>
+                <div class="text-[11px] text-slate-500">Comentários</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Bindings
+      main.querySelectorAll('[data-sort]').forEach(btn => {
+        btn.addEventListener('click', () => { state.sort = btn.dataset.sort; render(); });
+      });
+      if (comm) {
+        document.getElementById('join-comm-btn').addEventListener('click', () => toggleJoin(comm.slug));
+      }
+      const emptyBtn = document.getElementById('empty-create-btn');
+      if (emptyBtn) emptyBtn.addEventListener('click', () => navigate('submit'));
+      const rightBtn = document.getElementById('right-create-btn');
+      if (rightBtn) rightBtn.addEventListener('click', () => navigate('submit'));
+      bindPostEvents(main);
+    }
+
+    // =========================================================================
+    // Árvore Recursiva de Comentários
+    // =========================================================================
+    function buildCommentTree(postId) {
+      const list = state.comments.filter(c => c.postId === postId);
+      const map = new Map();
+      const roots = [];
+      list.forEach(c => map.set(c.id, { ...c, replies: [] }));
+      map.forEach(node => {
+        if (node.parentId && map.has(node.parentId)) {
+          map.get(node.parentId).replies.push(node);
+        } else {
+          roots.push(node);
+        }
+      });
+      return roots;
+    }
+
+    function renderCommentNode(node, depth = 0) {
+      const collapsed = state.collapsedComments.has(node.id);
+      const vote = state.userVotes[node.id] || 0;
+      const isReplying = state.replyingTo === node.id;
+
+      return `
+        <div class="thread-branch flex gap-2 ${depth > 0 ? 'mt-3' : 'mt-4'}">
+          <!-- Linha vertical clicável para colapsar -->
+          <button data-collapse-comment="${node.id}" type="button" title="${collapsed ? 'Expandir' : 'Colapsar thread'}"
+            class="thread-gutter w-4 flex justify-center pt-1 shrink-0 cursor-pointer">
+            <span class="thread-line h-full block rounded-full"></span>
+          </button>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+              <button data-open-user="${escapeHtml(node.author)}" type="button" class="font-semibold text-slate-800 hover:underline">
+                u/${escapeHtml(node.author)}
+              </button>
+              <span>•</span>
+              <span>${timeAgo(node.createdAt)}</span>
+              ${collapsed ? `<span class="text-orange-600 font-medium">[thread colapsada]</span>` : ''}
+            </div>
+
+            ${collapsed ? '' : `
+              <p class="mt-1 text-sm text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(node.content)}</p>
+              <div class="mt-1.5 flex items-center gap-2 text-xs text-slate-500 font-semibold">
+                <button data-vote-comment="${node.id}" data-val="1" type="button"
+                  class="p-1 rounded hover:bg-slate-100 ${vote === 1 ? 'text-orange-600' : ''}">
+                  <i data-lucide="arrow-big-up" class="w-4 h-4"></i>
+                </button>
+                <span class="${vote === 1 ? 'text-orange-600' : vote === -1 ? 'text-indigo-600' : 'text-slate-700'}">${node.score}</span>
+                <button data-vote-comment="${node.id}" data-val="-1" type="button"
+                  class="p-1 rounded hover:bg-slate-100 ${vote === -1 ? 'text-indigo-600' : ''}">
+                  <i data-lucide="arrow-big-down" class="w-4 h-4"></i>
+                </button>
+                <button data-reply-btn="${node.id}" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-slate-100">
+                  <i data-lucide="corner-down-right" class="w-3.5 h-3.5"></i>
+                  <span>Responder</span>
+                </button>
+              </div>
+
+              ${isReplying ? `
+                <form data-reply-form="${node.id}" class="mt-2.5 space-y-2">
+                  <textarea required rows="2" placeholder="Escreva sua resposta..."
+                    class="w-full p-2.5 text-sm border border-slate-300 rounded-xl focus:border-orange-500 outline-none"></textarea>
+                  <div class="flex justify-end gap-2">
+                    <button data-cancel-reply type="button" class="px-3 py-1 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+                    <button type="submit" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-orange-600 text-white hover:bg-orange-700">Responder</button>
+                  </div>
+                </form>
+              ` : ''}
+
+              ${node.replies.map(child => renderCommentNode(child, depth + 1)).join('')}
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPostDetailView(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return navigate('feed');
+      const main = document.getElementById('main-content');
+      const right = document.getElementById('right-sidebar');
+      const comm = getCommunity(post.community);
+      const tree = buildCommentTree(post.id);
+
+      main.innerHTML = `
+        <button id="back-to-feed-btn" type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-white transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Voltar para o feed</span>
+        </button>
+
+        ${renderPostCard(post, true)}
+
+        <!-- Caixa de Novo Comentário -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <form id="root-comment-form" class="space-y-2.5">
+            <label class="block text-xs font-semibold text-slate-600">
+              ${state.currentUser ? `Comentar como u/${escapeHtml(state.currentUser.username)}` : 'Entre para comentar'}
+            </label>
+            <textarea id="root-comment-input" required rows="3" placeholder="O que você acha disso?"
+              class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:border-orange-500 outline-none"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-1.5 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition">
+                Comentar
+              </button>
+            </div>
+          </form>
+
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Comentários (${getPostCommentCount(post.id)})</h3>
+            ${tree.length ? tree.map(n => renderCommentNode(n, 0)).join('') : `
+              <p class="py-6 text-center text-sm text-slate-500">Nenhum comentário ainda. Seja o primeiro!</p>
+            `}
+          </div>
+        </div>
+      `;
+
+      right.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <button data-open-comm="${comm.slug}" type="button" class="flex items-center gap-2 font-bold text-slate-900 hover:underline">
+            <span class="w-7 h-7 rounded-full ${comm.color} text-white text-xs font-bold flex items-center justify-center">c/</span>
+            <span>c/${escapeHtml(comm.slug)}</span>
+          </button>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(comm.description)}</p>
+        </div>
+      `;
+
+      document.getElementById('back-to-feed-btn').addEventListener('click', () => navigate('feed'));
+      bindPostEvents(main);
+      bindPostEvents(right);
+
+      document.getElementById('root-comment-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!requireAuth()) return;
+        const txt = document.getElementById('root-comment-input').value.trim();
+        if (!txt) return;
+        state.comments.unshift({
+          id: 'c_' + Date.now(),
+          postId: post.id,
+          parentId: null,
+          author: state.currentUser.username,
+          content: txt,
+          score: 1,
+          createdAt: Date.now()
+        });
+        showToast('Comentário publicado!');
+        render();
+      });
+
+      main.querySelectorAll('[data-collapse-comment]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.collapseComment;
+          if (state.collapsedComments.has(cid)) state.collapsedComments.delete(cid);
+          else state.collapsedComments.add(cid);
+          render();
+        });
+      });
+
+      main.querySelectorAll('[data-vote-comment]').forEach(btn => {
+        btn.addEventListener('click', () => toggleVote(btn.dataset.voteComment, Number(btn.dataset.val), true));
+      });
+
+      main.querySelectorAll('[data-reply-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!requireAuth()) return;
+          state.replyingTo = state.replyingTo === btn.dataset.replyBtn ? null : btn.dataset.replyBtn;
+          render();
+        });
+      });
+
+      main.querySelectorAll('[data-cancel-reply]').forEach(btn => {
+        btn.addEventListener('click', () => { state.replyingTo = null; render(); });
+      });
+
+      main.querySelectorAll('[data-reply-form]').forEach(form => {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!requireAuth()) return;
+          const txt = form.querySelector('textarea').value.trim();
+          if (!txt) return;
+          state.comments.push({
+            id: 'c_' + Date.now(),
+            postId: post.id,
+            parentId: form.dataset.replyForm,
+            author: state.currentUser.username,
+            content: txt,
+            score: 1,
+            createdAt: Date.now()
+          });
+          state.replyingTo = null;
+          showToast('Resposta adicionada!');
+          render();
+        });
+      });
+    }
+
+    function renderSubmitView() {
+      const main = document.getElementById('main-content');
+      const right = document.getElementById('right-sidebar');
+
+      main.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h1 class="text-lg font-bold text-slate-900">Criar novo post</h1>
+            <button id="cancel-submit-btn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Cancelar</button>
+          </div>
+
+          <form id="create-post-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Comunidade</label>
+                <select id="post-comm-select" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white focus:border-orange-500 outline-none">
+                  ${state.communities.map(c => `<option value="${c.slug}">c/${escapeHtml(c.slug)} — ${escapeHtml(c.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Flair / Tag (opcional)</label>
+                <input id="post-flair-input" type="text" maxlength="30" placeholder="ex: Dúvida, Tutorial, Discussão"
+                  class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:border-orange-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Post</label>
+              <select id="post-type-select" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white focus:border-orange-500 outline-none">
+                <option value="text">Texto</option>
+                <option value="link">Link externo</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Título *</label>
+              <input id="post-title-input" type="text" required maxlength="300" placeholder="Um título claro e direto..."
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:border-orange-500 outline-none" />
+            </div>
+
+            <div id="post-url-group" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">URL do Link</label>
+              <input id="post-url-input" type="url" placeholder="https://..."
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:border-orange-500 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Conteúdo</label>
+              <textarea id="post-content-input" rows="5" placeholder="Escreva os detalhes da sua publicação..."
+                class="w-full p-3 border border-slate-300 rounded-xl text-sm focus:border-orange-500 outline-none"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="submit" class="px-5 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition">
+                Publicar Post
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      right.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Boas práticas</h2>
+          <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+            <li>Escolha a comunidade mais adequada ao assunto.</li>
+            <li>Use flairs para facilitar a busca.</li>
+            <li>Posts publicados aparecem imediatamente no feed.</li>
+          </ul>
+        </div>
+      `;
+
+      document.getElementById('cancel-submit-btn').addEventListener('click', () => navigate('feed'));
+      document.getElementById('post-type-select').addEventListener('change', e => {
+        document.getElementById('post-url-group').classList.toggle('hidden', e.target.value !== 'link');
+      });
+
+      document.getElementById('create-post-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!requireAuth()) return;
+        const newPost = {
+          id: 'p_' + Date.now(),
+          community: document.getElementById('post-comm-select').value,
+          author: state.currentUser.username,
+          title: document.getElementById('post-title-input').value.trim(),
+          content: document.getElementById('post-content-input').value.trim(),
+          postType: document.getElementById('post-type-select').value,
+          mediaUrl: document.getElementById('post-url-input').value.trim(),
+          flair: document.getElementById('post-flair-input').value.trim(),
+          score: 1,
+          createdAt: Date.now()
+        };
+        state.posts.unshift(newPost);
+        state.userVotes[newPost.id] = 1;
+        showToast('Post publicado com sucesso!');
+        navigate('post', newPost.id);
+      });
+    }
+
+    function renderProfileView(username) {
+      const main = document.getElementById('main-content');
+      const right = document.getElementById('right-sidebar');
+      const userPosts = state.posts.filter(p => p.author === username);
+      const userComments = state.comments.filter(c => c.author === username);
+      const savedList = state.posts.filter(p => state.savedPosts.has(p.id));
+      const isMe = state.currentUser && state.currentUser.username === username;
+
+      let tabHTML = '';
+      if (state.profileTab === 'posts') {
+        tabHTML = userPosts.length ? userPosts.map(p => renderPostCard(p, false)).join('') : '<p class="p-8 text-center text-sm text-slate-500 bg-white rounded-2xl border border-slate-200">Nenhum post publicado.</p>';
+      } else if (state.profileTab === 'comments') {
+        tabHTML = userComments.length ? userComments.map(c => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-xs text-slate-500 mb-1">Comentou ${timeAgo(c.createdAt)} • ${c.score} pontos</div>
+            <p class="text-sm text-slate-800">${escapeHtml(c.content)}</p>
+            <button data-open-post="${c.postId}" type="button" class="mt-2 text-xs font-semibold text-orange-600 hover:underline">Ver discussão</button>
+          </div>
+        `).join('') : '<p class="p-8 text-center text-sm text-slate-500 bg-white rounded-2xl border border-slate-200">Nenhum comentário.</p>';
+      } else {
+        tabHTML = savedList.length ? savedList.map(p => renderPostCard(p, false)).join('') : '<p class="p-8 text-center text-sm text-slate-500 bg-white rounded-2xl border border-slate-200">Nenhum post salvo.</p>';
+      }
+
+      main.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-slate-800 text-white text-xl font-bold flex items-center justify-center shrink-0">
+            ${escapeHtml(username[0].toUpperCase())}
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-slate-900">u/${escapeHtml(username)}</h1>
+            <p class="text-xs text-slate-500">${userPosts.length} posts • ${userComments.length} comentários</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-2 flex gap-1.5">
+          <button data-ptab="posts" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold ${state.profileTab === 'posts' ? 'bg-orange-50 text-orange-700' : 'text-slate-600 hover:bg-slate-100'}">Posts</button>
+          <button data-ptab="comments" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold ${state.profileTab === 'comments' ? 'bg-orange-50 text-orange-700' : 'text-slate-600 hover:bg-slate-100'}">Comentários</button>
+          ${isMe ? `<button data-ptab="saved" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold ${state.profileTab === 'saved' ? 'bg-orange-50 text-orange-700' : 'text-slate-600 hover:bg-slate-100'}">Salvos</button>` : ''}
+        </div>
+
+        <div class="space-y-4">${tabHTML}</div>
+      `;
+
+      right.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Perfil</h2>
+          <p class="text-sm font-semibold text-slate-900">u/${escapeHtml(username)}</p>
+          <p class="text-xs text-slate-600">${isMe && state.currentUser.bio ? escapeHtml(state.currentUser.bio) : 'Membro ativo da comunidade ForoBase.'}</p>
+        </div>
+      `;
+
+      main.querySelectorAll('[data-ptab]').forEach(btn => {
+        btn.addEventListener('click', () => { state.profileTab = btn.dataset.ptab; render(); });
+      });
+      bindPostEvents(main);
+    }
+
+    // =========================================================================
+    // Modais e Render Geral
+    // =========================================================================
+    function openAuthModal(mode = 'login') {
+      state.authMode = mode;
+      const modal = document.getElementById('auth-modal');
+      const isReg = mode === 'register';
+      document.getElementById('auth-modal-title').textContent = isReg ? 'Criar conta no ForoBase' : 'Entrar no ForoBase';
+      document.getElementById('auth-email-group').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit-label').textContent = isReg ? 'Cadastrar' : 'Entrar';
+      document.getElementById('auth-switch-text').textContent = isReg ? 'Já tem conta?' : 'Não tem conta?';
+      document.getElementById('auth-switch-btn').textContent = isReg ? 'Entrar' : 'Criar conta';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openBlueprintModal() {
+      closeMobileDrawer();
+      const modal = document.getElementById('blueprint-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBlueprintModal() {
+      const modal = document.getElementById('blueprint-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('mobile-drawer').classList.add('hidden');
+    }
+
+    function render() {
+      renderUserNav();
+      const sidebarHTML = buildLeftSidebarHTML();
+      const desktopSidebar = document.getElementById('sidebar-content');
+      const mobileSidebar = document.getElementById('mobile-sidebar-content');
+      desktopSidebar.innerHTML = sidebarHTML;
+      mobileSidebar.innerHTML = sidebarHTML;
+      bindSidebarEvents(desktopSidebar);
+      bindSidebarEvents(mobileSidebar);
+
+      if (state.route.page === 'community') renderFeedView(state.route.param);
+      else if (state.route.page === 'post') renderPostDetailView(state.route.param);
+      else if (state.route.page === 'submit') renderSubmitView();
+      else if (state.route.page === 'profile') renderProfileView(state.route.param);
+      else renderFeedView(null);
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Listeners globais iniciais
+    document.getElementById('logo-btn').addEventListener('click', () => navigate('feed'));
+    document.getElementById('nav-submit-btn').addEventListener('click', () => navigate('submit'));
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      if (state.route.page !== 'feed' && state.route.page !== 'community') state.route = { page: 'feed', param: null };
+      render();
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-drawer').classList.remove('hidden');
+    });
+    document.getElementById('close-drawer-btn').addEventListener('click', closeMobileDrawer);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeMobileDrawer);
+
+    document.getElementById('close-auth-btn').addEventListener('click', closeAuthModal);
+    document.getElementById('auth-switch-btn').addEventListener('click', () => {
+      openAuthModal(state.authMode === 'login' ? 'register' : 'login');
+    });
+    document.getElementById('auth-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('auth-username').value.trim().replace(/\s+/g, '_');
+      if (!username) return;
+      state.currentUser = { username, karma: 1, bio: 'Novo membro do ForoBase.' };
+      closeAuthModal();
+      showToast(`Bem-vindo, u/${username}!`);
+      render();
+    });
+
+    document.getElementById('close-blueprint-btn').addEventListener('click', closeBlueprintModal);
+
+    render();
+  </script>
+</body>
+</html>

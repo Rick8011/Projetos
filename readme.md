@@ -1,0 +1,53 @@
+# Projetos
+
+Repositório público focado em demonstrar projetos, protótipos e estruturas base de desenvolvimento web, APIs e modelagem de banco de dados.
+
+## Projetos Disponíveis
+
+| Pasta | Descrição | Principais Tecnologias |
+| :--- | :--- | :--- |
+| `Modelo base do Reddit` | Plataforma base de fórum estilo Reddit com feed ordenável, comunidades, sistema de votos, árvore de comentários aninhados, API REST e schema SQL completo. | HTML5, Tailwind CSS, JavaScript, Node.js, Express, PostgreSQL |
+| `site-institucional-base` | Estrutura modular de site institucional responsivo com seções de Hero, Sobre (Missão, Visão e Valores), Serviços filtráveis, Cases, FAQ e formulário de contato com consentimento LGPD. | HTML5, Tailwind CSS, JavaScript |
+
+## Estrutura do Repositório
+
+```text
+Projetos/
+├── Modelo base do Reddit/
+│   ├── backend/          # API REST em Node.js + Express
+│   ├── database/         # Schema SQL (schema.sql) e dados iniciais (seed.sql)
+│   ├── frontend/         # Interface web interativa (index.html)
+│   └── README.md
+├── site-institucional-base/
+│   ├── index.html        # Página institucional completa e responsiva
+│   └── README.md
+└── README.md
+```
+
+## Como Executar Localmente
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/Rick8011/Projetos.git
+cd Projetos
+```
+
+### Para testar os frontends estáticos
+
+Basta abrir o arquivo `index.html` de qualquer projeto diretamente no navegador ou usar uma extensão como o **Live Server**.
+
+### Para rodar o backend do Modelo base do Reddit
+
+1. Crie o banco no PostgreSQL e execute `database/schema.sql` e `database/seed.sql`.
+2. Acesse a pasta `backend/`, copie `.env.example` para `.env` e preencha suas credenciais.
+3. Instale as dependências e inicie o servidor:
+
+```bash
+npm install
+npm start
+```
+
+## Autor
+
+Desenvolvido por **Ricardo** ([@Rick8011](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FRick8011)).

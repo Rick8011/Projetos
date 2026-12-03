@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Lab — Guia Interativo de Estilos e Códigos CSS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center font-bold">
+          <i data-lucide="palette" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight text-slate-900">CSS Lab</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Laboratório de estilos CSS com código comentado e local de uso</p>
+        </div>
+      </div>
+
+      <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+        6 Estilos • Preview + Código ao Vivo
+      </div>
+    </div>
+
+    <!-- Abas de Estilos (Páginas) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-slate-100">
+      <nav id="style-tabs" class="flex items-center gap-1.5 py-2.5 overflow-x-auto"></nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="lab-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"></main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // Definição das Abas / Estilos CSS
+    // =========================================================================
+    const STYLES = [
+      {
+        id: 'glass',
+        name: 'Glassmorphism',
+        badge: 'Efeito Vidro',
+        icon: 'sparkles',
+        summary: 'Superfícies translúcidas com desfoque de fundo e bordas finas iluminadas.',
+        whereToUse: 'Dashboards modernos, players de música, modais, barras de navegação flutuantes e cards sobre fundos com gradiente ou fotos.',
+        avoidWhen: 'Sobre fundos brancos lisos (o efeito some) ou em textos muito longos onde o contraste pode cair.',
+        keyProps: ['backdrop-filter: blur()', 'background: rgba(...)', 'border: 1px solid rgba(...)'],
+        control: { label: 'Intensidade do Desfoque (blur)', min: 2, max: 24, step: 2, unit: 'px', defaultVal: 14 },
+        getCSS: (val) => `/* 1. Fundo colorido atrás do card para o vidro aparecer */
+.glass-stage {
+  background: linear-gradient(135deg, #4f46e5, #9333ea, #ec4899);
+  padding: 2rem;
+}
+
+/* 2. Card com efeito Glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.16); /* Transparência */
+  backdrop-filter: blur(${val}px);         /* Desfoque do fundo */
+  -webkit-backdrop-filter: blur(${val}px); /* Suporte Safari */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  padding: 24px;
+}`,
+        getHTML: () => `<div class="glass-stage">
+  <div class="glass-card">
+    <h3>Painel Translúcido</h3>
+    <p>Conteúdo legível sobre fundo vibrante.</p>
+    <button>Explorar</button>
+  </div>
+</div>`,
+        renderPreview: (val) => `
+          <div class="rounded-2xl p-6 sm:p-10 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center min-h-[290px] relative overflow-hidden">
+            <div class="absolute -top-8 -left-8 w-36 h-36 rounded-full bg-amber-300/40"></div>
+            <div class="absolute -bottom-10 -right-6 w-44 h-44 rounded-full bg-cyan-300/30"></div>
+            <div style="background: rgba(255,255,255,0.16); backdrop-filter: blur(${val}px); -webkit-backdrop-filter: blur(${val}px); border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 8px 32px rgba(0,0,0,0.22);"
+                 class="relative z-10 max-w-sm w-full rounded-2xl p-6 text-white space-y-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/20 border border-white/30">Glassmorphism</span>
+              <h3 class="text-xl font-bold">Painel Translúcido</h3>
+              <p class="text-sm text-white/90 leading-relaxed">O desfoque (${val}px) separa o texto do fundo colorido mantendo profundidade visual.</p>
+              <button type="button" class="px-4 py-2 rounded-xl bg-white/25 hover:bg-white/35 border border-white/40 text-xs font-bold transition">
+                Botão de Ação
+              </button>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'neobrutalism',
+        name: 'Neobrutalism',
+        badge: 'Brutalismo Moderno',
+        icon: 'square',
+        summary: 'Bordas pretas marcadas, sombras sólidas sem desfoque e cores de alto contraste.',
+        whereToUse: 'Portfólios criativos, landing pages de produtos digitais, sites de experimentos (estilo Neal.fun / Gumroad) e ferramentas jovens.',
+        avoidWhen: 'Sistemas médicos, bancos tradicionais ou interfaces corporativas formais que pedem sobriedade.',
+        keyProps: ['border: 2px solid #0f172a', 'box-shadow: Xpx Xpx 0 #0f172a', 'transform: translate()'],
+        control: { label: 'Tamanho da Sombra Dura', min: 2, max: 12, step: 1, unit: 'px', defaultVal: 6 },
+        getCSS: (val) => `/* Card Neobrutalista: borda grossa + sombra sem blur */
+.brutal-card {
+  background-color: #fde047; /* Amarelo vibrante */
+  border: 2px solid #0f172a;
+  border-radius: 14px;
+  box-shadow: ${val}px ${val}px 0px #0f172a; /* Sombra sólida */
+  padding: 24px;
+  color: #0f172a;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Efeito tátil ao clicar no botão */
+.brutal-btn {
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+  font-weight: 800;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0f172a;
+}`,
+        getHTML: () => `<div class="brutal-card">
+  <h3>Oferta Direta</h3>
+  <p>Visual marcante com zero desfoque.</p>
+  <button class="brutal-btn">Começar Agora</button>
+</div>`,
+        renderPreview: (val) => `
+          <div class="rounded-2xl p-6 sm:p-10 bg-amber-50 border border-slate-200 flex items-center justify-center min-h-[290px]">
+            <div style="border: 2px solid #0f172a; box-shadow: ${val}px ${val}px 0px #0f172a;"
+                 class="bg-yellow-300 max-w-sm w-full rounded-2xl p-6 text-slate-900 space-y-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-white border-2 border-slate-900 text-[11px] font-black uppercase">Neobrutalism</span>
+              <h3 class="text-xl font-black">Destaque Instantâneo</h3>
+              <p class="text-sm font-medium text-slate-800">Bordas definidas e sombra sólida de ${val}px criam um visual tátil e memorável.</p>
+              <button type="button" style="border: 2px solid #0f172a; box-shadow: 3px 3px 0px #0f172a;"
+                class="px-4 py-2 rounded-xl bg-white hover:bg-emerald-300 font-extrabold text-xs transition active:translate-y-0.5">
+                Clique Tátil
+              </button>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'neumorphism',
+        name: 'Neumorphism',
+        badge: 'Soft UI / Relevo',
+        icon: 'circle-dot',
+        summary: 'Elementos parecem esculpidos no mesmo fundo usando duas sombras opostas (clara e escura).',
+        whereToUse: 'Controles de áudio/vídeo, painéis de casa inteligente (IoT), calculadoras, botões de alternância e apps minimalistas.',
+        avoidWhen: 'Em formulários grandes ou botões críticos de conversão, pois o baixo contraste dificulta a acessibilidade.',
+        keyProps: ['background: #e0e5ec', 'box-shadow: +Xpx +Xpx blur, -Xpx -Xpx blur', 'inset (pressionado)'],
+        control: { label: 'Distância do Relevo', min: 4, max: 16, step: 2, unit: 'px', defaultVal: 8 },
+        getCSS: (val) => `/* O segredo: o card e o fundo têm a MESMA cor */
+.soft-stage {
+  background-color: #e0e5ec;
+  padding: 2rem;
+}
+
+.soft-card {
+  background: #e0e5ec;
+  border-radius: 20px;
+  padding: 24px;
+  /* Sombra escura (baixo/direita) + Sombra clara (topo/esquerda) */
+  box-shadow:
+    ${val}px ${val}px ${val * 2}px #b8bec7,
+    -${val}px -${val}px ${val * 2}px #ffffff;
+}
+
+.soft-btn-pressed {
+  background: #e0e5ec;
+  border-radius: 12px;
+  box-shadow:
+    inset 4px 4px 8px #b8bec7,
+    inset -4px -4px 8px #ffffff;
+}`,
+        getHTML: () => `<div class="soft-stage">
+  <div class="soft-card">
+    <h3>Controle Suave</h3>
+    <button class="soft-btn-pressed">Ativo</button>
+  </div>
+</div>`,
+        renderPreview: (val) => `
+          <div style="background: #e0e5ec;" class="rounded-2xl p-6 sm:p-10 flex items-center justify-center min-h-[290px]">
+            <div style="background: #e0e5ec; box-shadow: ${val}px ${val}px ${val * 2}px #b8bec7, -${val}px -${val}px ${val * 2}px #ffffff;"
+                 class="max-w-sm w-full rounded-3xl p-6 text-slate-700 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Soft UI</span>
+                <span style="box-shadow: inset 3px 3px 6px #b8bec7, inset -3px -3px 6px #ffffff;"
+                      class="w-8 h-8 rounded-full flex items-center justify-center text-blue-600 text-xs font-bold">ON</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-800">Relevo Monocromático</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Duas sombras opostas de ${val}px simulam iluminação física vinda do topo esquerdo.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'minimal',
+        name: 'Minimalismo Editorial',
+        badge: 'Corporativo / SaaS',
+        icon: 'layout',
+        summary: 'Tipografia limpa, hierarquia clara, bordas sutis de 1px e bastante respiro.',
+        whereToUse: 'Sites institucionais, sistemas ERP/CRM, blogs técnicos, documentações, portais de notícias e plataformas B2B.',
+        avoidWhen: 'Quase nunca — é o estilo mais seguro e legível, mas pode parecer comum se não tiver boa tipografia.',
+        keyProps: ['border: 1px solid #e2e8f0', 'line-height: 1.6', 'max-width + padding'],
+        control: { label: 'Arredondamento (border-radius)', min: 0, max: 24, step: 2, unit: 'px', defaultVal: 12 },
+        getCSS: (val) => `/* Card Corporativo Limpo */
+.editorial-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: ${val}px;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+.editorial-card p {
+  color: #475569;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}`,
+        getHTML: () => `<article class="editorial-card">
+  <span>RELATÓRIO MENSAL</span>
+  <h3>Crescimento Sustentável</h3>
+  <p>Leitura confortável e foco total na informação.</p>
+</article>`,
+        renderPreview: (val) => `
+          <div class="rounded-2xl p-6 sm:p-10 bg-slate-50 border border-slate-200 flex items-center justify-center min-h-[290px]">
+            <div style="border-radius: ${val}px;"
+                 class="bg-white border border-slate-200 shadow-sm max-w-sm w-full p-6 space-y-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Corporativo &amp; SaaS</span>
+              <h3 class="text-xl font-bold text-slate-900">Clareza e Legibilidade</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Espaçamento equilibrado, contraste alto e cantos de ${val}px funcionam bem em qualquer tela.</p>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                <span>Leitura: 2 min</span>
+                <span class="text-blue-600">Ler mais →</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'darkneon',
+        name: 'Dark Tech / Neon',
+        badge: 'Cyber & Dev UI',
+        icon: 'zap',
+        summary: 'Fundo escuro profundo com realces luminosos usando box-shadow colorido e bordas sutis.',
+        whereToUse: 'Ferramentas para programadores, dashboards de monitoramento, sites de jogos, IA e eventos de tecnologia.',
+        avoidWhen: 'Documentos para impressão ou ambientes muito iluminados onde reflexo na tela escura atrapalha.',
+        keyProps: ['background: #0b1120', 'box-shadow: 0 0 Xpx rgba(56,189,248,0.4)', 'linear-gradient text'],
+        control: { label: 'Intensidade do Brilho (glow)', min: 4, max: 32, step: 2, unit: 'px', defaultVal: 18 },
+        getCSS: (val) => `/* Card Dark Tech com Glow Neon */
+.neon-card {
+  background: #0b1120;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 16px;
+  padding: 24px;
+  color: #e2e8f0;
+  box-shadow: 0 0 ${val}px rgba(56, 189, 248, 0.28);
+}
+
+.neon-badge {
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}`,
+        getHTML: () => `<div class="neon-card">
+  <span class="neon-badge">SISTEMA ONLINE</span>
+  <h3>Monitoramento em Tempo Real</h3>
+  <p>Latência: 14ms • CPU: 22%</p>
+</div>`,
+        renderPreview: (val) => `
+          <div class="rounded-2xl p-6 sm:p-10 bg-slate-950 flex items-center justify-center min-h-[290px]">
+            <div style="background: #0b1120; border: 1px solid rgba(56, 189, 248, 0.5); box-shadow: 0 0 ${val}px rgba(56, 189, 248, 0.35);"
+                 class="max-w-sm w-full rounded-2xl p-6 text-slate-200 space-y-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-sky-400 border border-sky-400/50 bg-sky-400/10">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                ONLINE
+              </span>
+              <h3 class="text-xl font-bold text-white">Painel Dark Tech</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">O brilho externo de ${val}px destaca estados ativos sem precisar de fundos chamativos.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'grid',
+        name: 'Grid Responsivo',
+        badge: 'Layout Moderno',
+        icon: 'grid',
+        summary: 'Grade automática que reorganiza colunas sozinha conforme a largura da tela, sem media queries.',
+        whereToUse: 'Catálogos de e-commerce, galerias de fotos, listagens de serviços, cards de dashboard e portais de conteúdo.',
+        avoidWhen: 'Layouts puramente lineares de uma única direção (aí prefira Flexbox).',
+        keyProps: ['display: grid', 'grid-template-columns: repeat(auto-fit, minmax())', 'gap'],
+        control: { label: 'Espaçamento entre cards (gap)', min: 4, max: 28, step: 2, unit: 'px', defaultVal: 12 },
+        getCSS: (val) => `/* Grid automático sem media queries */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: ${val}px;
+}
+
+.grid-item {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  font-weight: 600;
+}`,
+        getHTML: () => `<div class="auto-grid">
+  <div class="grid-item">Item 1</div>
+  <div class="grid-item">Item 2</div>
+  <div class="grid-item">Item 3</div>
+  <div class="grid-item">Item 4</div>
+</div>`,
+        renderPreview: (val) => `
+          <div class="rounded-2xl p-6 bg-slate-100 border border-slate-200 min-h-[290px] flex flex-col justify-center">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: ${val}px;">
+              ${['Card 1', 'Card 2', 'Card 3', 'Card 4', 'Card 5', 'Card 6'].map(c => `
+                <div class="bg-white border border-slate-300 rounded-xl p-4 text-center font-bold text-sm text-slate-800 shadow-sm">
+                  ${c}
+                </div>
+              `).join('')}
+            </div>
+            <p class="mt-4 text-center text-xs text-slate-500">Gap atual: <strong>${val}px</strong> — redimensione a janela para ver as colunas se adaptarem.</p>
+          </div>
+        `
+      }
+    ];
+
+    const state = {
+      activeId: 'glass',
+      values: Object.fromEntries(STYLES.map(s => [s.id, s.control.defaultVal]))
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Código copiado!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Código copiado!'); }
+      catch { showToast('Não foi possível copiar.'); }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById('style-tabs');
+      nav.innerHTML = STYLES.map(s => {
+        const active = s.id === state.activeId;
+        return `
+          <button data-tab="${s.id}" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${active ? 'bg-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+            <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+            <span>${s.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeId = btn.dataset.tab;
+          render();
+        });
+      });
+    }
+
+    function renderMain() {
+      const style = STYLES.find(s => s.id === state.activeId);
+      const val = state.values[style.id];
+      const cssCode = style.getCSS(val);
+      const htmlCode = style.getHTML();
+
+      const main = document.getElementById('lab-main');
+      main.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Coluna Esquerda: Preview + Controle ao Vivo + Guia de Uso -->
+          <section class="lg:col-span-6 space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 text-xs font-bold">${style.badge}</span>
+                  <h2 class="text-xl font-extrabold text-slate-900 mt-1">${style.name}</h2>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600">${style.summary}</p>
+
+              <!-- Preview Renderizado -->
+              <div id="live-preview-box">${style.renderPreview(val)}</div>
+
+              <!-- Slider de Teste ao Vivo -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                  <label for="style-slider">${style.control.label}</label>
+                  <span id="slider-val-label" class="px-2 py-0.5 rounded bg-violet-100 text-violet-800">${val}${style.control.unit}</span>
+                </div>
+                <input id="style-slider" type="range"
+                  min="${style.control.min}" max="${style.control.max}" step="${style.control.step}" value="${val}"
+                  class="w-full accent-violet-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <!-- Onde Usar / Quando Evitar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  <span>Principal Local de Uso</span>
+                </h3>
+                <p class="mt-1 text-sm text-slate-700 leading-relaxed">${style.whereToUse}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+                  <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                  <span>Quando Evitar</span>
+                </h3>
+                <p class="mt-1 text-sm text-slate-700 leading-relaxed">${style.avoidWhen}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Propriedades-Chave</h3>
+                <div class="flex flex-wrap gap-1.5">
+                  ${style.keyProps.map(kp => `<code class="px-2 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">${escapeHtml(kp)}</code>`).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Coluna Direita: Código CSS e HTML Comentado -->
+          <section class="lg:col-span-6 space-y-4">
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-lg">
+              <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-300 flex items-center gap-2">
+                  <i data-lucide="code-2" class="w-4 h-4 text-violet-400"></i>
+                  <span>style.css (atualiza com o slider)</span>
+                </span>
+                <button id="copy-css-btn" type="button" class="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition">
+                  Copiar CSS
+                </button>
+              </div>
+              <pre id="css-code-block" class="p-4 text-xs sm:text-[13px] leading-relaxed text-emerald-300 overflow-x-auto"><code>${escapeHtml(cssCode)}</code></pre>
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-lg">
+              <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-300 flex items-center gap-2">
+                  <i data-lucide="file-code" class="w-4 h-4 text-sky-400"></i>
+                  <span>estrutura.html</span>
+                </span>
+                <button id="copy-html-btn" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                  Copiar HTML
+                </button>
+              </div>
+              <pre class="p-4 text-xs sm:text-[13px] leading-relaxed text-sky-300 overflow-x-auto"><code>${escapeHtml(htmlCode)}</code></pre>
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById('style-slider').addEventListener('input', e => {
+        const nextVal = Number(e.target.value);
+        state.values[style.id] = nextVal;
+        document.getElementById('slider-val-label').textContent = `${nextVal}${style.control.unit}`;
+        document.getElementById('live-preview-box').innerHTML = style.renderPreview(nextVal);
+        document.getElementById('css-code-block').innerHTML = `<code>${escapeHtml(style.getCSS(nextVal))}</code>`;
+      });
+
+      document.getElementById('copy-css-btn').addEventListener('click', () => copyText(style.getCSS(state.values[style.id])));
+      document.getElementById('copy-html-btn').addEventListener('click', () => copyText(style.getHTML()));
+    }
+
+    function render() {
+      renderTabs();
+      renderMain();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    render();
+  </script>
+</body>
+</html>

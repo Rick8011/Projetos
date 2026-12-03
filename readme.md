@@ -4,10 +4,14 @@ Repositório público focado em demonstrar projetos, protótipos e estruturas ba
 
 ## Projetos Disponíveis
 
+## Projetos Disponíveis
+
 | Pasta | Descrição | Principais Tecnologias |
 | :--- | :--- | :--- |
 | `Modelo base do Reddit` | Plataforma base de fórum estilo Reddit com feed ordenável, comunidades, sistema de votos, árvore de comentários aninhados, API REST e schema SQL completo. | HTML5, Tailwind CSS, JavaScript, Node.js, Express, PostgreSQL |
 | `site-institucional-base` | Estrutura modular de site institucional responsivo com seções de Hero, Sobre (Missão, Visão e Valores), Serviços filtráveis, Cases, FAQ e formulário de contato com consentimento LGPD. | HTML5, Tailwind CSS, JavaScript |
+| `neal-fun-base` | Portal de experimentos interativos estilo neal.fun com registro modular de mini-apps, filtros por categoria e três jogos/simuladores prontos (*Gaste R$ 100 Bilhões*, *Círculo Perfeito* e *Alquimia Infinita*). | HTML5, Tailwind CSS, JavaScript, Canvas API |
+| `loja-erp-pdv-base` | Sistema base de ERP e Frente de Caixa (PDV) para loja estilo MarketUP com baixa automática de estoque, cálculo de troco, cupom não-fiscal, movimentações de caixa, clientes e schema SQL. | HTML5, Tailwind CSS, JavaScript, PostgreSQL |
 
 ## Estrutura do Repositório
 

@@ -50,4 +50,4 @@ npm start
 
 ## Autor
 
-Desenvolvido por **Ricardo** ([@Rick8011](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FRick8011)).
+Desenvolvido por **Ricardo** ([@Rick8011](https://github.com/Rick8011)).

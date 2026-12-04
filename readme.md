@@ -13,6 +13,7 @@ Repositório público focado em demonstrar projetos, protótipos e estruturas ba
 | `neal-fun-base` | Portal de experimentos interativos estilo neal.fun com registro modular de mini-apps, filtros por categoria e três jogos/simuladores prontos (*Gaste R$ 100 Bilhões*, *Círculo Perfeito* e *Alquimia Infinita*). | HTML5, Tailwind CSS, JavaScript, Canvas API |
 | `loja-erp-pdv-base` | Sistema base de ERP e Frente de Caixa (PDV) para loja estilo MarketUP com baixa automática de estoque, cálculo de troco, cupom não-fiscal, movimentações de caixa, clientes e schema SQL. | HTML5, Tailwind CSS, JavaScript, PostgreSQL |
 | `css-lab-estilos` | Laboratório interativo de CSS com 6 abas de estilos (*Glassmorphism*, *Neobrutalism*, *Neumorphism*, *Minimalismo Editorial*, *Dark Tech / Neon* e *Grid Responsivo*), preview com slider ao vivo, guia de uso e código comentado para copiar. | HTML5, Tailwind CSS, CSS3, JavaScript |
+| `arquitetura-site-base` | Estrutura editorial responsiva para escritório de arquitetura e urbanismo com portfólio filtrável por tipologia, modal de ficha técnica, etapas de processo e formulário de briefing. | HTML5, Tailwind CSS, JavaScript |
 
 ## Estrutura do Repositório
 

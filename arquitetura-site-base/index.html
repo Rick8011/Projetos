@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="[Nome do Escritório] — Arquitetura, Urbanismo e Design de Interiores." />
+  <title>[Nome do Escritório] — Arquitetura &amp; Urbanismo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-[#f8f7f4] text-stone-900 antialiased">
+
+  <!-- Header Minimalista -->
+  <header class="sticky top-0 z-40 bg-[#f8f7f4]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 text-sm sm:text-base font-semibold tracking-tight text-stone-900">
+        <span class="w-8 h-8 border border-stone-900 flex items-center justify-center text-xs font-bold">A/</span>
+        <span>[Nome do Escritório]</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-medium text-stone-600">
+        <a href="#projetos" class="hover:text-stone-950 transition">Projetos</a>
+        <a href="#estudio" class="hover:text-stone-950 transition">Estúdio</a>
+        <a href="#processo" class="hover:text-stone-950 transition">Processo</a>
+        <a href="#contato" class="hover:text-stone-950 transition">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#contato" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-stone-900 hover:bg-stone-800 text-stone-50 text-xs uppercase tracking-wider font-semibold transition">
+          <span>Agendar Reunião</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="md:hidden p-2 text-stone-700 hover:bg-stone-200/60">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-[#f8f7f4] px-4 py-3 space-y-1">
+      <a href="#projetos" class="mobile-nav-link block px-3 py-2 text-xs uppercase tracking-widest font-medium text-stone-700">Projetos</a>
+      <a href="#estudio" class="mobile-nav-link block px-3 py-2 text-xs uppercase tracking-widest font-medium text-stone-700">Estúdio</a>
+      <a href="#processo" class="mobile-nav-link block px-3 py-2 text-xs uppercase tracking-widest font-medium text-stone-700">Processo</a>
+      <a href="#contato" class="mobile-nav-link block px-3 py-2 text-xs uppercase tracking-widest font-semibold text-amber-800">Agendar Reunião</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Editorial -->
+    <section id="inicio" class="border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-amber-800">
+            Arquitetura • Interiores • Urbanismo
+          </p>
+          <h1 class="text-3xl sm:text-5xl font-light tracking-tight text-stone-900 leading-[1.15]">
+            [Espaços pensados para a luz, a matéria e o tempo.]
+          </h1>
+          <p class="text-sm sm:text-base text-stone-600 max-w-xl leading-relaxed">
+            [Breve manifesto do escritório: apresente a abordagem projetual, o cuidado com o entorno, sustentabilidade e precisão técnica do estudo preliminar à entrega da obra.]
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#projetos" class="px-6 py-3 bg-stone-900 hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-semibold transition">
+              Explorar Projetos
+            </a>
+            <a href="#contato" class="px-6 py-3 border border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white text-xs uppercase tracking-widest font-semibold transition">
+              Solicitar Estudo
+            </a>
+          </div>
+        </div>
+
+        <!-- Representação Geométrica / Planta Esquemática -->
+        <div class="lg:col-span-5">
+          <div class="bg-white border border-stone-200 p-6 space-y-6">
+            <div class="aspect-[4/3] bg-stone-100 border border-stone-200 relative overflow-hidden flex items-center justify-center">
+              <svg viewBox="0 0 320 220" class="w-full h-full text-stone-400" fill="none" stroke="currentColor" stroke-width="1.2">
+                <rect x="24" y="24" width="272" height="172" />
+                <line x1="24" y1="96" x2="180" y2="96" />
+                <line x1="180" y1="24" x2="180" y2="196" />
+                <line x1="180" y1="132" x2="296" y2="132" />
+                <rect x="44" y="44" width="52" height="32" class="text-amber-700" />
+                <circle cx="238" cy="78" r="26" class="text-stone-500" />
+                <line x1="10" y1="24" x2="20" y2="24" />
+                <line x1="10" y1="196" x2="20" y2="196" />
+                <line x1="15" y1="24" x2="15" y2="196" stroke-dasharray="3 3" />
+              </svg>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-white/90 border border-stone-200 text-[10px] uppercase tracking-widest font-semibold text-stone-600">
+                [Planta / Elevação Base]
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-2 border-t border-stone-200 text-center">
+              <div>
+                <div class="text-lg font-semibold text-stone-900">[+X m²]</div>
+                <div class="text-[11px] text-stone-500">Área projetada</div>
+              </div>
+              <div>
+                <div class="text-lg font-semibold text-stone-900">[X+]</div>
+                <div class="text-[11px] text-stone-500">Obras executadas</div>
+              </div>
+              <div>
+                <div class="text-lg font-semibold text-stone-900">[CAU/UF]</div>
+                <div class="text-[11px] text-stone-500">Registro ativo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Portfólio de Projetos -->
+    <section id="projetos" class="py-16 sm:py-24 bg-white border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] font-semibold text-amber-800">Portfólio Selecionado</p>
+            <h2 class="text-2xl sm:text-3xl font-light text-stone-900">Projetos &amp; Obras</h2>
+          </div>
+
+          <!-- Filtros por Tipologia -->
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button data-ptype="todos" type="button" class="px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold bg-stone-900 text-white transition">Todos</button>
+            <button data-ptype="residencial" type="button" class="px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold border border-stone-300 text-stone-700 hover:border-stone-900 transition">Residencial</button>
+            <button data-ptype="comercial" type="button" class="px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold border border-stone-300 text-stone-700 hover:border-stone-900 transition">Comercial</button>
+            <button data-ptype="interiores" type="button" class="px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold border border-stone-300 text-stone-700 hover:border-stone-900 transition">Interiores</button>
+            <button data-ptype="urbanismo" type="button" class="px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold border border-stone-300 text-stone-700 hover:border-stone-900 transition">Urbanismo</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- 3. O Estúdio -->
+    <section id="estudio" class="py-16 sm:py-24 bg-[#f8f7f4] border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-amber-800">O Estúdio</p>
+          <h2 class="text-2xl sm:text-3xl font-light text-stone-900">[Identidade, Rigor Técnico e Materialidade]</h2>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+            [Texto institucional apresentando o escritório, a equipe multidisciplinar, o uso de tecnologia BIM para compatibilização e o compromisso com prazos, orçamento e conforto ambiental.]
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 bg-white border border-stone-200 space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-stone-900">[Direção de Projeto]</div>
+              <div class="text-xs text-stone-500">[Arquiteto(a) Titular • CAU]</div>
+            </div>
+            <div class="p-4 bg-white border border-stone-200 space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-stone-900">[Interiores &amp; Detalhes]</div>
+              <div class="text-xs text-stone-500">[Design &amp; Marcenaria]</div>
+            </div>
+            <div class="p-4 bg-white border border-stone-200 space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-stone-900">[Executivo &amp; Obra]</div>
+              <div class="text-xs text-stone-500">[Compatibilização BIM]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Processo de Trabalho -->
+    <section id="processo" class="py-16 sm:py-24 bg-white border-b border-stone-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-amber-800">Metodologia</p>
+          <h2 class="text-2xl sm:text-3xl font-light text-stone-900">Etapas do Projeto</h2>
+        </div>
+
+        <div id="process-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. Contato / Briefing Inicial -->
+    <section id="contato" class="py-16 sm:py-24 bg-[#f8f7f4]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] font-semibold text-amber-800">Contato</p>
+            <h2 class="text-2xl sm:text-3xl font-light text-stone-900">Inicie seu projeto</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              Compartilhe as informações iniciais do terreno ou imóvel para prepararmos uma proposta técnica.
+            </p>
+          </div>
+          <div class="space-y-3 text-sm text-stone-700">
+            <div class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-amber-800"></i><span>[contato@escritorio.arq.br]</span></div>
+            <div class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-amber-800"></i><span>[(00) 00000-0000]</span></div>
+            <div class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-amber-800"></i><span>[Endereço do Estúdio — Cidade / UF]</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="arch-contact-form" class="bg-white border border-stone-200 p-6 sm:p-8 space-y-4 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider font-semibold text-stone-600 mb-1">Nome *</label>
+                <input id="ac-name" type="text" required placeholder="Seu nome"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 focus:border-stone-900 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider font-semibold text-stone-600 mb-1">E-mail *</label>
+                <input id="ac-email" type="email" required placeholder="voce@exemplo.com"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 focus:border-stone-900 outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs uppercase tracking-wider font-semibold text-stone-600 mb-1">Tipologia</label>
+                <select id="ac-type" class="w-full px-3 py-2.5 border border-stone-300 bg-white focus:border-stone-900 outline-none">
+                  <option value="Residencial">Residencial</option>
+                  <option value="Comercial">Comercial</option>
+                  <option value="Interiores / Reforma">Interiores / Reforma</option>
+                  <option value="Urbanismo">Urbanismo</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider font-semibold text-stone-600 mb-1">Área Estimada (m²)</label>
+                <input id="ac-area" type="text" placeholder="Ex: 240 m²"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 focus:border-stone-900 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider font-semibold text-stone-600 mb-1">Cidade / UF</label>
+                <input id="ac-city" type="text" placeholder="Ex: São Paulo - SP"
+                  class="w-full px-3.5 py-2.5 border border-stone-300 focus:border-stone-900 outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider font-semibold text-stone-600 mb-1">Sobre o projeto *</label>
+              <textarea id="ac-msg" rows="4" required placeholder="Descreva suas expectativas, prazos e localização do terreno ou imóvel..."
+                class="w-full p-3.5 border border-stone-300 focus:border-stone-900 outline-none"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-3 bg-stone-900 hover:bg-stone-800 text-white text-xs uppercase tracking-widest font-semibold transition">
+              Enviar Briefing
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-400 py-8 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>© 2026 [Nome do Escritório] • Arquitetura &amp; Urbanismo</span>
+      <span>[CAU/UF nº 00000-0]</span>
+    </div>
+  </footer>
+
+  <!-- Modal Ficha Técnica do Projeto -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60">
+    <div class="bg-white border border-stone-200 max-w-xl w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-stone-200 pb-4">
+        <div>
+          <span id="pm-type" class="text-[11px] uppercase tracking-widest font-semibold text-amber-800"></span>
+          <h3 id="pm-title" class="text-xl font-semibold text-stone-900 mt-1"></h3>
+        </div>
+        <button id="close-pm-btn" type="button" class="p-1.5 text-stone-500 hover:text-stone-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="pm-desc" class="text-sm text-stone-600 leading-relaxed"></p>
+      <div id="pm-specs" class="grid grid-cols-2 gap-3 text-xs bg-stone-50 border border-stone-200 p-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 bg-stone-900 text-white text-xs uppercase tracking-wider font-semibold shadow-lg"></div>
+
+  <script>
+    const projectsData = [
+      {
+        id: 'arq1',
+        type: 'residencial',
+        typeLabel: 'Residencial',
+        title: '[Casa Pátio 01]',
+        location: '[Cidade - UF]',
+        area: '[320 m²]',
+        year: '[2025]',
+        materials: '[Concreto aparente, madeira natural e vidro]',
+        summary: '[Residência térrea organizada ao redor de um jardim central para maximizar iluminação e ventilação cruzada.]'
+      },
+      {
+        id: 'arq2',
+        type: 'comercial',
+        typeLabel: 'Comercial',
+        title: '[Pavilhão Corporativo 02]',
+        location: '[Cidade - UF]',
+        area: '[850 m²]',
+        year: '[2025]',
+        materials: '[Estrutura metálica, brises de alumínio]',
+        summary: '[Edifício comercial com planta livre modulada, fachada ventilada e eficiência energética.]'
+      },
+      {
+        id: 'arq3',
+        type: 'interiores',
+        typeLabel: 'Interiores',
+        title: '[Apartamento Galeria 03]',
+        location: '[Cidade - UF]',
+        area: '[145 m²]',
+        year: '[2024]',
+        materials: '[Marcenaria em freijó, pedra natural]',
+        summary: '[Reforma integral integrando estar, cozinha e varanda com marcenaria contínua e iluminação cênica.]'
+      },
+      {
+        id: 'arq4',
+        type: 'urbanismo',
+        typeLabel: 'Urbanismo',
+        title: '[Praça Linear 04]',
+        location: '[Cidade - UF]',
+        area: '[4.200 m²]',
+        year: '[2024]',
+        materials: '[Piso drenante, mobiliário urbano em aço]',
+        summary: '[Requalificação de área pública com ciclovia, sombreamento nativo e espaços de convivência.]'
+      }
+    ];
+
+    const processData = [
+      { num: '01', title: 'Estudo Preliminar', desc: 'Levantamento do terreno, programa de necessidades e primeiros volumes em 3D.' },
+      { num: '02', title: 'Anteprojeto & Legal', desc: 'Definição espacial, materiais e documentação para aprovação em prefeitura.' },
+      { num: '03', title: 'Projeto Executivo', desc: 'Detalhamento completo e compatibilização BIM com estrutura e instalações.' },
+      { num: '04', title: 'Acompanhamento', desc: 'Visitas técnicas periódicas para garantir fidelidade construtiva na obra.' }
+    ];
+
+    let activeType = 'todos';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const list = activeType === 'todos' ? projectsData : projectsData.filter(p => p.type === activeType);
+      grid.innerHTML = list.map((p, idx) => `
+        <article class="group border border-stone-200 bg-[#f8f7f4] hover:border-stone-900 transition">
+          <div class="aspect-[16/10] bg-stone-200/70 border-b border-stone-200 p-6 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 280 150" class="w-4/5 h-4/5 text-stone-500 group-hover:text-stone-800 transition" fill="none" stroke="currentColor" stroke-width="1.3">
+              ${idx % 2 === 0
+                ? '<rect x="20" y="30" width="240" height="90"/><line x1="20" y1="65" x2="260" y2="65"/><line x1="110" y1="30" x2="110" y2="120"/><rect x="145" y="75" width="45" height="45"/>'
+                : '<polygon points="30,120 140,25 250,120"/><rect x="65" y="75" width="150" height="45"/><line x1="140" y1="25" x2="140" y2="120"/>'}
+            </svg>
+            <span class="absolute top-3 left-3 px-2.5 py-1 bg-white border border-stone-200 text-[10px] uppercase tracking-widest font-semibold text-stone-700">${p.typeLabel}</span>
+          </div>
+          <div class="p-6 space-y-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-lg font-semibold text-stone-900">${p.title}</h3>
+              <span class="text-xs text-stone-500">${p.area} • ${p.year}</span>
+            </div>
+            <p class="text-sm text-stone-600 leading-relaxed">${p.summary}</p>
+            <button data-open-proj="${p.id}" type="button" class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-amber-800 hover:underline pt-1">
+              <span>Ver ficha técnica</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-proj]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = projectsData.find(x => x.id === btn.dataset.openProj);
+          if (!p) return;
+          document.getElementById('pm-type').textContent = p.typeLabel;
+          document.getElementById('pm-title').textContent = p.title;
+          document.getElementById('pm-desc').textContent = p.summary;
+          document.getElementById('pm-specs').innerHTML = `
+            <div><span class="text-stone-400 block">Localização</span><strong class="text-stone-900">${p.location}</strong></div>
+            <div><span class="text-stone-400 block">Área</span><strong class="text-stone-900">${p.area}</strong></div>
+            <div><span class="text-stone-400 block">Ano</span><strong class="text-stone-900">${p.year}</strong></div>
+            <div><span class="text-stone-400 block">Materiais</span><strong class="text-stone-900">${p.materials}</strong></div>
+          `;
+          const m = document.getElementById('project-modal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        });
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderProcess() {
+      document.getElementById('process-steps').innerHTML = processData.map(s => `
+        <div class="p-6 border border-stone-200 bg-[#f8f7f4] space-y-3">
+          <span class="text-2xl font-light text-amber-800">${s.num}</span>
+          <h3 class="text-base font-semibold text-stone-900">${s.title}</h3>
+          <p class="text-xs text-stone-600 leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('#project-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeType = btn.dataset.ptype;
+        document.querySelectorAll('#project-filters button').forEach(b => {
+          const active = b.dataset.ptype === activeType;
+          b.className = active
+            ? 'px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold bg-stone-900 text-white transition'
+            : 'px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold border border-stone-300 text-stone-700 hover:border-stone-900 transition';
+        });
+        renderProjects();
+      });
+    });
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    document.getElementById('close-pm-btn').addEventListener('click', () => {
+      const m = document.getElementById('project-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    document.getElementById('arch-contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('ac-name').value.trim();
+      showToast(`Briefing recebido, ${name}! Entraremos em contato.`);
+      e.target.reset();
+    });
+
+    renderProjects();
+    renderProcess();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
